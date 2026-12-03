@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal digital e-Portfolio of Rahiman Roslan — UTeM Software Development & Database Engineering student showcasing academic history, full-stack and HCI projects, technical skills, and personal qualities.">
+  <title>Rahiman Roslan | Digital e-Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Accessibility Skip Link (HCI Keyboard Navigation) -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="header-container">
+    <nav class="navbar" id="main-nav" aria-label="Main Navigation">
+      <ul class="nav-links">
+        <li><a href="#home" class="nav-link active">HOME</a></li>
+        <li><a href="#about" class="nav-link">ABOUT</a></li>
+        <li><a href="#academics" class="nav-link">ACADEMICS</a></li>
+        <li><a href="#projects" class="nav-link">PROJECTS</a></li>
+        <li><a href="#skills" class="nav-link">SKILLS</a></li>
+        <li><a href="#qualities" class="nav-link">QUALITIES</a></li>
+      </ul>
+
+      <a href="#contact" class="nav-contact-btn">
+        <span>CONTACT ME</span>
+        <svg class="contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z" />
+        </svg>
+      </a>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
+      <ul class="mobile-links">
+        <li><a href="#home" class="mobile-link">HOME</a></li>
+        <li><a href="#about" class="mobile-link">ABOUT</a></li>
+        <li><a href="#academics" class="mobile-link">ACADEMICS</a></li>
+        <li><a href="#projects" class="mobile-link">PROJECTS</a></li>
+        <li><a href="#skills" class="mobile-link">SKILLS</a></li>
+        <li><a href="#qualities" class="mobile-link">QUALITIES</a></li>
+        <li>
+          <a href="#contact" class="mobile-contact-btn">
+            <span>CONTACT ME</span>
+            <svg class="contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z" />
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Subtle top scroll progress bar (Visibility of System Status) -->
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    </div>
+  </header>
+
+  <!-- Vertical Page Indicator (7 Distinct Views) -->
+  <nav class="page-dots" aria-label="Section Pagination">
+    <a href="#home" class="page-dot active" data-section="home" aria-label="Go to Home section">
+      <span class="page-dot-label">Home</span>
+      <span class="page-dot-pip"></span>
+    </a>
+    <a href="#about" class="page-dot" data-section="about" aria-label="Go to About section">
+      <span class="page-dot-label">About</span>
+      <span class="page-dot-pip"></span>
+    </a>
+    <a href="#academics" class="page-dot" data-section="academics" aria-label="Go to Academics section">
+      <span class="page-dot-label">Academics</span>
+      <span class="page-dot-pip"></span>
+    </a>
+    <a href="#projects" class="page-dot" data-section="projects" aria-label="Go to Projects section">
+      <span class="page-dot-label">Projects</span>
+      <span class="page-dot-pip"></span>
+    </a>
+    <a href="#skills" class="page-dot" data-section="skills" aria-label="Go to Skills section">
+      <span class="page-dot-label">Skills</span>
+      <span class="page-dot-pip"></span>
+    </a>
+    <a href="#qualities" class="page-dot" data-section="qualities" aria-label="Go to Qualities section">
+      <span class="page-dot-label">Qualities</span>
+      <span class="page-dot-pip"></span>
+    </a>
+    <a href="#contact" class="page-dot" data-section="contact" aria-label="Go to Contact section">
+      <span class="page-dot-label">Contact</span>
+      <span class="page-dot-pip"></span>
+    </a>
+  </nav>
+
+  <main id="main-content">
+    <!-- PAGE 1: HERO / MAIN LANDING SECTION -->
+    <section class="hero-section" id="home">
+      <div class="ambient-glow" aria-hidden="true"></div>
+      <div class="ambient-beam" aria-hidden="true"></div>
+
+      <div class="hero-container">
+        <div class="hero-headline-wrap">
+          <div class="hero-kicker">UTeM Computer Science &bull; Digital Portfolio</div>
+          <h1 class="hero-title">
+            <span class="name-line"><span class="name-text">RAHIMAN</span></span>
+            <span class="name-line"><span class="name-text">ROSLAN</span></span>
+          </h1>
+        </div>
+
+        <div class="hero-bottom-row">
+          <div class="hero-bio">
+            <h2 class="hero-tagline">Designing intuitive interfaces backed by reliable database architecture.</h2>
+            <p class="hero-description">
+              Full-stack &amp; database-focused developer at UTeM passionate about clean SQL modeling, responsive layouts, and human-centered user experience.
+            </p>
+            <div class="hero-actions">
+              <a href="#projects" class="hero-cta-primary">
+                <span>View Projects</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <button type="button" class="hero-cta-secondary" id="open-cv-hero">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+                <span>Preview CV</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Scroll down to About section">
+        <span class="cue-label">Explore Portfolio</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </a>
+    </section>
+
+    <!-- PAGE 2: ABOUT & PERSONAL PROFILE -->
+    <section class="content-section" id="about">
+      <div class="section-container">
+        <div class="section-badge">ABOUT ME</div>
+        <h2 class="section-title">Full-Stack &amp; Database-Driven Builder</h2>
+        <p class="section-subtitle">Bridging structured data systems with thoughtful, accessible human-computer interaction.</p>
+
+        <div class="about-grid about-grid-split">
+          <div class="about-card highlight-card">
+            <h3>Who I Am</h3>
+            <p>
+              I am a Computer Science student at <strong>Universiti Teknikal Malaysia Melaka (UTeM)</strong> with a strong passion for software engineering, database systems, and clean web interfaces. I enjoy exploring how well-structured data models and clear UI architecture work together to solve real-world problems.
+            </p>
+            <p>
+              Disciplined in time management and planning, I work productively both independently and within agile student or client teams. My long-term goal is to grow into a versatile <strong>Full-Stack &amp; Database Engineer</strong> who builds fast, reliable, and human-friendly applications.
+            </p>
+
+            <div class="about-stats">
+              <div class="stat-item">
+                <span class="stat-number">4+</span>
+                <span class="stat-label">Featured Works</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">UTeM</span>
+                <span class="stat-label">Current Institution</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">SQL + UI</span>
+                <span class="stat-label">Core Focus</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-card profile-snapshot-card">
+            <div class="profile-header">
+              <div class="profile-monogram" aria-hidden="true">RR</div>
+              <div>
+                <h3 class="profile-name">Rahiman Roslan</h3>
+                <p class="profile-role">B.Sc. Computer Science Student &bull; UTeM</p>
+              </div>
+            </div>
+
+            <ul class="feature-list">
+              <li>
+                <div class="feature-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                  </svg>
+                </div>
+                <div>
+                  <strong>Database &amp; Back-End Focus</strong>
+                  <p>Relational schema design (3NF), SQL optimization, and clean CRUD APIs.</p>
+                </div>
+              </li>
+              <li>
+                <div class="feature-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                    <line x1="3" y1="9" x2="21" y2="9"></line>
+                    <line x1="9" y1="21" x2="9" y2="9"></line>
+                  </svg>
+                </div>
+                <div>
+                  <strong>HCI &amp; Front-End Craft</strong>
+                  <p>Applying Gestalt hierarchy, WCAG contrast, and responsive layouts.</p>
+                </div>
+              </li>
+              <li>
+                <div class="feature-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                  </svg>
+                </div>
+                <div>
+                  <strong>Internship &amp; Job Ready</strong>
+                  <p>Open for software development, database, and front-end internship roles.</p>
+                </div>
+              </li>
+            </ul>
+
+            <button type="button" class="cv-inline-btn" id="open-cv-about">
+              <span>Open Printable Resume / CV</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: ACADEMIC HISTORY -->
+    <section class="content-section" id="academics">
+      <div class="section-container">
+        <div class="section-badge">ACADEMICS</div>
+        <h2 class="section-title">Educational Background</h2>
+        <p class="section-subtitle">My academic progression from pure science foundations to software &amp; database engineering at UTeM.</p>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-year">2023 – Present &bull; Bachelor's Degree</span>
+              <h3 class="timeline-title">Bachelor of Computer Science (Software Development)</h3>
+              <p class="timeline-institution">Universiti Teknikal Malaysia Melaka (UTeM)</p>
+              <p class="timeline-desc">
+                Developing a comprehensive foundation in relational database systems, Human-Computer Interaction (HCI), system architecture, and full-stack web engineering through laboratory assignments and team capstone projects.
+              </p>
+              <div class="tag-group">
+                <span class="tag">Database Systems</span>
+                <span class="tag">Human-Computer Interaction</span>
+                <span class="tag">Web Application Dev</span>
+                <span class="tag">Software Engineering</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-year">2019 – 2022 &bull; Pure Science &amp; STEM</span>
+              <h3 class="timeline-title">Pure Science Track (SPM / Pre-University Foundation)</h3>
+              <p class="timeline-institution">Maktab Rendah Sains Mara (MRSM) Kuala Krai</p>
+              <p class="timeline-desc">
+                Pursued an intensive pure-science curriculum in Additional Mathematics, Physics, Chemistry, and Biology—sharpening quantitative reasoning, structured problem decomposition, and collaborative study habits.
+              </p>
+              <div class="tag-group">
+                <span class="tag">Additional Mathematics</span>
+                <span class="tag">Physics</span>
+                <span class="tag">Chemistry</span>
+                <span class="tag">STEM Leadership</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-year">2016 – 2018 &bull; Secondary School</span>
+              <h3 class="timeline-title">Lower Secondary Education</h3>
+              <p class="timeline-institution">Sekolah Menengah Kebangsaan Pengkalan Chepa 2</p>
+              <p class="timeline-desc">
+                Starting point of my formal academic journey, building core strengths in mathematics, science, and foundational computer literacy that sparked my interest in software development.
+              </p>
+              <div class="tag-group">
+                <span class="tag">Mathematics</span>
+                <span class="tag">Computer Literacy</span>
+                <span class="tag">Problem Solving</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: WORK PRODUCED / CREATED (PROJECTS + MULTIMEDIA + HCI) -->
+    <section class="content-section" id="projects">
+      <div class="section-container">
+        <div class="section-badge">WORK PRODUCED</div>
+        <h2 class="section-title">Selected Academic &amp; Freelance Projects</h2>
+        <p class="section-subtitle">
+          A curated compilation of systems, interfaces, and prototypes produced at UTeM, MRSM, and in freelance client work. Click any project to inspect interactive demos &amp; HCI design rationale.
+        </p>
+
+        <!-- Interactive Category Filter Tabs -->
+        <div class="project-filters" role="tablist" aria-label="Filter projects by origin">
+          <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="all">All Works (4)</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="utem">UTeM Coursework (2)</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="freelance">Freelance (1)</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="mrsm">Previous Institution (1)</button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Project 1: UTeM Database -->
+          <article class="project-card" data-category="utem">
+            <div class="project-thumb">
+              <img src="assets/project-utem-dbms.svg" alt="UTeM Lab and Equipment Inventory DBMS dashboard interface preview" loading="lazy">
+              <span class="project-origin-badge">UTeM &bull; Database</span>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span>BITD / Database Systems</span>
+                <span>2025</span>
+              </div>
+              <h3>UTeM Lab &amp; Equipment DBMS</h3>
+              <p>
+                Normalized 3NF MySQL inventory and student loan portal for FTMK lab assets with role-based checkout and sub-15ms indexed query reporting.
+              </p>
+              <div class="tag-group">
+                <span class="tag">MySQL (3NF)</span>
+                <span class="tag">PHP / REST</span>
+                <span class="tag">HTML5 &amp; CSS3</span>
+              </div>
+              <button type="button" class="project-inspect-btn" data-project="utem-dbms">
+                <span>Inspect Case Study &amp; Interactive ER</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 2: UTeM HCI Prototype -->
+          <article class="project-card" data-category="utem">
+            <div class="project-thumb">
+              <img src="assets/project-utem-hci.svg" alt="UTeM SmartCampus HCI room finder and mobile pass prototype" loading="lazy">
+              <span class="project-origin-badge">UTeM &bull; HCI</span>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span>Human-Computer Interaction</span>
+                <span>2026</span>
+              </div>
+              <h3>UTeM SmartCampus HCI App</h3>
+              <p>
+                High-fidelity desktop and mobile room-booking &amp; campus shuttle prototype validated with SUS usability testing (88/100) and WCAG AA contrast.
+              </p>
+              <div class="tag-group">
+                <span class="tag">Figma Prototype</span>
+                <span class="tag">Wireframe → Hi-Fi</span>
+                <span class="tag">SUS Testing</span>
+              </div>
+              <button type="button" class="project-inspect-btn" data-project="utem-hci">
+                <span>Compare Wireframe vs Hi-Fi</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 3: Freelance Web Platform -->
+          <article class="project-card" data-category="freelance">
+            <div class="project-thumb">
+              <img src="assets/project-freelance-web.svg" alt="Seri Studio freelance appointment and package booking web application" loading="lazy">
+              <span class="project-origin-badge">Freelance &bull; Full-Stack</span>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span>Client Project</span>
+                <span>2025</span>
+              </div>
+              <h3>Seri Studio Booking Portal</h3>
+              <p>
+                End-to-end responsive catalog and appointment booking web app with PostgreSQL slot-locking to prevent double-bookings and 98/100 Lighthouse score.
+              </p>
+              <div class="tag-group">
+                <span class="tag">JavaScript ES6+</span>
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">Responsive UI</span>
+              </div>
+              <button type="button" class="project-inspect-btn" data-project="freelance-web">
+                <span>Inspect Case Study &amp; Architecture</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 4: MRSM Science Companion -->
+          <article class="project-card" data-category="mrsm">
+            <div class="project-thumb">
+              <img src="assets/project-mrsm-science.svg" alt="MRSM Pure Science formula explorer and wave plotter interface" loading="lazy">
+              <span class="project-origin-badge">MRSM &bull; Multimedia</span>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span>MRSM Kuala Krai</span>
+                <span>2022</span>
+              </div>
+              <h3>STEM Wave &amp; Formula Explorer</h3>
+              <p>
+                Interactive physics wave plotter and formula study tracker built for peer STEM revision, featuring live HTML5 Canvas visualization controls.
+              </p>
+              <div class="tag-group">
+                <span class="tag">HTML5 Canvas</span>
+                <span class="tag">JavaScript Math</span>
+                <span class="tag">Interactive UI</span>
+              </div>
+              <button type="button" class="project-inspect-btn" data-project="mrsm-science">
+                <span>Launch Live Wave Simulator</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- HCI Principles Summary Banner (Explicit HCI Demonstration) -->
+        <div class="hci-principles-bar">
+          <div class="hci-pillar">
+            <span class="hci-pillar-tag">Information Organisation</span>
+            <p>7-section hierarchy, chunked cards, and progressive disclosure via category filters &amp; case-study modals.</p>
+          </div>
+          <div class="hci-pillar">
+            <span class="hci-pillar-tag">User-Interface Design</span>
+            <p>WCAG AA+ contrast (#051f20 on #8eb69b), clear focus rings, skip link, and fluid typography across viewports.</p>
+          </div>
+          <div class="hci-pillar">
+            <span class="hci-pillar-tag">Design Principles</span>
+            <p>Visibility of system status (scroll progress + active dots), consistency, affordance, and reduced-motion support.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: TECHNICAL SKILLS -->
+    <section class="content-section" id="skills">
+      <div class="section-container">
+        <div class="section-badge">SKILLS</div>
+        <h2 class="section-title">Technical Expertise &amp; Toolset</h2>
+        <p class="section-subtitle">Core competencies uniting database engineering, full-stack web architecture, and human-centered UI design.</p>
+
+        <div class="skills-grid">
+          <!-- Skill Category 1: Databases -->
+          <div class="skill-card">
+            <div class="skill-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+              </svg>
+            </div>
+            <h3>Database Architecture &amp; SQL</h3>
+            <p>Structured, reliable data modeling for scalable systems.</p>
+            <ul class="skill-checklist">
+              <li>Relational Modeling &amp; ERD (1NF to 3NF)</li>
+              <li>MySQL, PostgreSQL &amp; Complex Joins</li>
+              <li>Indexing, Views &amp; Query Optimization</li>
+              <li>Stored Procedures &amp; Data Integrity</li>
+            </ul>
+          </div>
+
+          <!-- Skill Category 2: Front-End -->
+          <div class="skill-card">
+            <div class="skill-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 4l2 16 6 2 6-2 2-16H4z" />
+                <path d="M8 8h8l-1 6-3 1-3-1v-2" />
+              </svg>
+            </div>
+            <h3>Front-End Web Engineering</h3>
+            <p>Accessible, responsive interfaces built with clean semantics.</p>
+            <ul class="skill-checklist">
+              <li>Semantic HTML5 &amp; ARIA Landmarks</li>
+              <li>Modern CSS3 (Grid, Flexbox, Tokens)</li>
+              <li>JavaScript (ES6+, DOM, Async Fetch)</li>
+              <li>HTML5 Canvas &amp; SVG Multimedia</li>
+            </ul>
+          </div>
+
+          <!-- Skill Category 3: Full-Stack -->
+          <div class="skill-card">
+            <div class="skill-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3>Back-End &amp; Workflow</h3>
+            <p>Connecting data layers cleanly to user-facing applications.</p>
+            <ul class="skill-checklist">
+              <li>RESTful APIs &amp; CRUD Operations</li>
+              <li>Node.js, PHP &amp; Python Scripting</li>
+              <li>Git, GitHub &amp; Collaborative Branching</li>
+              <li>Deployment (GitHub Pages, Vercel)</li>
+            </ul>
+          </div>
+
+          <!-- Skill Category 4: HCI & UI/UX -->
+          <div class="skill-card">
+            <div class="skill-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                <path d="M2 12h20"></path>
+              </svg>
+            </div>
+            <h3>HCI &amp; UI/UX Design</h3>
+            <p>Harmonizing usability heuristics and visual craft.</p>
+            <ul class="skill-checklist">
+              <li>Wireframing &amp; High-Fidelity Prototyping</li>
+              <li>Information Architecture &amp; Card Sorting</li>
+              <li>Nielsen Heuristics &amp; SUS Evaluation</li>
+              <li>WCAG Color Contrast &amp; Keyboard Nav</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 6: PERSONAL QUALITIES -->
+    <section class="content-section" id="qualities">
+      <div class="section-container">
+        <div class="section-badge">QUALITIES</div>
+        <h2 class="section-title">What I Bring to Every Project</h2>
+        <p class="section-subtitle">Values and working traits that define my engineering and design approach.</p>
+
+        <div class="qualities-grid">
+          <div class="quality-item">
+            <span class="quality-badge">01</span>
+            <h3>Disciplined Time Management</h3>
+            <p>Planning milestones systematically to deliver academic, client, and team deliverables consistently on schedule.</p>
+          </div>
+
+          <div class="quality-item">
+            <span class="quality-badge">02</span>
+            <h3>Analytical Data Mindset</h3>
+            <p>Approaching software problems from the data model outward—preventing anomalies through clean normalization and constraints.</p>
+          </div>
+
+          <div class="quality-item">
+            <span class="quality-badge">03</span>
+            <h3>Attention to Detail</h3>
+            <p>Caring deeply about typographic rhythm, accessible contrast, edge-case validation, and tactile interaction feedback.</p>
+          </div>
+
+          <div class="quality-item">
+            <span class="quality-badge">04</span>
+            <h3>Continuous Curiosity</h3>
+            <p>Actively exploring emerging database engines, modern web standards, and human-computer interaction research.</p>
+          </div>
+
+          <div class="quality-item">
+            <span class="quality-badge">05</span>
+            <h3>Collaborative Communication</h3>
+            <p>Sharing ideas clearly, documenting schemas and components thoroughly, and supporting teammates toward shared goals.</p>
+          </div>
+
+          <div class="quality-item">
+            <span class="quality-badge">06</span>
+            <h3>User-First Empathy</h3>
+            <p>Designing with real people in mind: intuitive navigation, fast page loads, accessible controls, and zero unnecessary friction.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 7: CONTACT DETAILS -->
+    <section class="content-section" id="contact">
+      <div class="section-container">
+        <div class="section-badge">GET IN TOUCH</div>
+        <h2 class="section-title">Let's Build Something Exceptional Together</h2>
+        <p class="section-subtitle">Looking for a motivated UTeM intern or junior developer for full-stack, web, or database projects? Let's connect.</p>
+
+        <div class="contact-wrapper">
+          <div class="contact-info-panel">
+            <h3>Personal &amp; Contact Details</h3>
+            <p>Open to software development &amp; database internships, freelance web projects, and technical collaborations.</p>
+
+            <div class="info-items">
+              <div class="info-item">
+                <div class="info-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </div>
+                <div>
+                  <span class="info-label">Email</span>
+                  <a href="mailto:rahiman.roslan@student.utem.edu.my" class="info-val">rahiman.roslan@student.utem.edu.my</a>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <div class="info-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <span class="info-label">Phone / WhatsApp</span>
+                  <span class="info-val">+60 12-345 6789 (Update with your number)</span>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <div class="info-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div>
+                  <span class="info-label">Location</span>
+                  <span class="info-val">Durian Tunggal, Melaka (UTeM) &amp; Kelantan</span>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <div class="info-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                </div>
+                <div>
+                  <span class="info-label">Availability</span>
+                  <span class="info-val">Internship &amp; Junior Full-Stack / DB Roles</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="social-links-row">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="GitHub Profile">
+                <span>GitHub</span>
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="LinkedIn Profile">
+                <span>LinkedIn</span>
+              </a>
+              <button type="button" class="social-pill social-pill-accent" id="open-cv-contact">
+                <span>Preview / Print CV</span>
+              </button>
+            </div>
+          </div>
+
+          <form class="contact-form" id="portfolio-contact-form" novalidate>
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="e.g. Aiman Hakim / Recruiter Name" required>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Your Email</label>
+              <input type="email" id="email" name="email" placeholder="e.g. aiman@company.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="Internship Opportunity / Freelance Inquiry" required>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4"
+                placeholder="Tell me about the role, project scope, or timeline..." required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submit-btn">
+              <span>Send Message</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+            <div class="form-feedback" id="form-feedback" role="alert" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- INTERACTIVE PROJECT CASE-STUDY MODAL -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span class="modal-badge" id="modal-project-badge">UTeM Project</span>
+          <h3 class="modal-title" id="modal-project-title">Project Title</h3>
+        </div>
+        <button type="button" class="modal-close-btn" id="close-project-modal" aria-label="Close project case study">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-tabs" role="tablist" aria-label="Project inspection views">
+        <button type="button" class="modal-tab active" role="tab" aria-selected="true" data-modal-tab="overview">Overview &amp; Mockup</button>
+        <button type="button" class="modal-tab" role="tab" aria-selected="false" data-modal-tab="interactive">Interactive Demo</button>
+        <button type="button" class="modal-tab" role="tab" aria-selected="false" data-modal-tab="hci">HCI &amp; Architecture</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Tab 1: Overview -->
+        <div class="modal-tab-panel active" data-tab-panel="overview">
+          <div class="modal-image-frame">
+            <img id="modal-project-img" src="assets/project-utem-dbms.svg" alt="Project preview">
+          </div>
+          <p class="modal-summary" id="modal-project-summary"></p>
+          <div class="modal-metrics-row" id="modal-project-metrics"></div>
+        </div>
+
+        <!-- Tab 2: Interactive Multimedia Demo -->
+        <div class="modal-tab-panel" data-tab-panel="interactive" hidden>
+          <div id="modal-interactive-mount"></div>
+        </div>
+
+        <!-- Tab 3: HCI & Technical Rationale -->
+        <div class="modal-tab-panel" data-tab-panel="hci" hidden>
+          <div class="modal-hci-grid" id="modal-hci-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE CV / RESUME MODAL -->
+  <div class="modal-backdrop" id="cv-modal" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title" hidden>
+    <div class="modal-panel modal-panel-cv">
+      <div class="modal-header">
+        <div>
+          <span class="modal-badge">Internship &amp; Job Application</span>
+          <h3 class="modal-title" id="cv-modal-title">Rahiman Roslan — Curriculum Vitae</h3>
+        </div>
+        <div class="cv-header-actions">
+          <button type="button" class="cv-print-btn" id="print-cv-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            <span>Print / Save PDF</span>
+          </button>
+          <button type="button" class="modal-close-btn" id="close-cv-modal" aria-label="Close CV preview">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="cv-sheet" id="cv-sheet">
+        <div class="cv-top">
+          <div>
+            <h4>RAHIMAN ROSLAN</h4>
+            <p class="cv-role-line">Full-Stack &amp; Database Developer &bull; UTeM Computer Science Student</p>
+          </div>
+          <div class="cv-contact-col">
+            <span>rahiman.roslan@student.utem.edu.my</span>
+            <span>Melaka &amp; Kelantan, Malaysia</span>
+            <span>GitHub / LinkedIn Ready</span>
+          </div>
+        </div>
+
+        <div class="cv-block">
+          <h5>Profile Summary</h5>
+          <p>Disciplined software development student at Universiti Teknikal Malaysia Melaka (UTeM) specializing in relational database architecture (MySQL/PostgreSQL) and responsive, human-centered web interfaces.</p>
+        </div>
+
+        <div class="cv-block">
+          <h5>Education</h5>
+          <ul>
+            <li><strong>Universiti Teknikal Malaysia Melaka (UTeM)</strong> (2023 – Present) — Bachelor of Computer Science (Software Development)</li>
+            <li><strong>MRSM Kuala Krai</strong> (2019 – 2022) — Pure Science &amp; STEM Track</li>
+            <li><strong>SMK Pengkalan Chepa 2</strong> (2016 – 2018) — Lower Secondary Education</li>
+          </ul>
+        </div>
+
+        <div class="cv-block">
+          <h5>Key Projects</h5>
+          <ul>
+            <li><strong>UTeM Lab &amp; Equipment DBMS:</strong> 3NF MySQL schema, loan workflow, and indexed SQL analytics dashboard.</li>
+            <li><strong>UTeM SmartCampus HCI Prototype:</strong> Desktop &amp; mobile room-booking prototype (SUS 88/100, WCAG AA).</li>
+            <li><strong>Seri Studio Booking Portal (Freelance):</strong> Full-stack appointment portal with PostgreSQL slot locking.</li>
+            <li><strong>STEM Wave &amp; Formula Explorer (MRSM):</strong> Interactive HTML5 Canvas wave simulator for STEM study.</li>
+          </ul>
+        </div>
+
+        <div class="cv-block">
+          <h5>Core Technical Stack</h5>
+          <p>MySQL, PostgreSQL, SQL Optimization, HTML5, CSS3, JavaScript (ES6+), Node.js, PHP, Git/GitHub, Figma, WCAG Accessibility.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <p class="copyright">
+        &copy; <span id="current-year"></span> <strong>Rahiman Roslan</strong> &bull; UTeM Digital e-Portfolio.
+      </p>
+      <a href="#home" class="back-to-top" aria-label="Back to top of page">
+        <span>Back to Top</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

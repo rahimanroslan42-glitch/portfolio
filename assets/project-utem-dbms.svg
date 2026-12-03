@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="UTeM Lab & Inventory DBMS Dashboard Mockup">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#04191a"/>
+      <stop offset="100%" stop-color="#083436"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#479298"/>
+      <stop offset="100%" stop-color="#8eb69b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" rx="16" fill="url(#bg)"/>
+  <!-- Browser Chrome -->
+  <rect x="24" y="24" width="752" height="452" rx="14" fill="#062224" stroke="#8eb69b" stroke-opacity="0.28" stroke-width="1.5"/>
+  <rect x="24" y="24" width="752" height="38" rx="14" fill="#092d30"/>
+  <circle cx="48" cy="43" r="5" fill="#8eb69b" opacity="0.55"/>
+  <circle cx="66" cy="43" r="5" fill="#479298" opacity="0.55"/>
+  <circle cx="84" cy="43" r="5" fill="#b4d2be" opacity="0.55"/>
+  <rect x="220" y="34" width="360" height="18" rx="9" fill="#04191a" stroke="#8eb69b" stroke-opacity="0.2"/>
+  <text x="400" y="47" font-family="sans-serif" font-size="10" fill="#b4d2be" text-anchor="middle" opacity="0.8">utem-lab-dbms.local / analytics-schema</text>
+
+  <!-- Sidebar -->
+  <rect x="38" y="76" width="150" height="384" rx="10" fill="#051c1d" stroke="#8eb69b" stroke-opacity="0.16"/>
+  <rect x="52" y="94" width="122" height="28" rx="6" fill="#8eb69b"/>
+  <text x="113" y="112" font-family="sans-serif" font-size="11" font-weight="700" fill="#051f20" text-anchor="middle">SQL WORKBENCH</text>
+  <rect x="52" y="136" width="122" height="24" rx="6" fill="#0b383b"/>
+  <text x="64" y="152" font-family="sans-serif" font-size="10" fill="#f8fafc" opacity="0.85">Tables (12)</text>
+  <rect x="52" y="168" width="122" height="24" rx="6" fill="transparent"/>
+  <text x="64" y="184" font-family="sans-serif" font-size="10" fill="#b4d2be" opacity="0.7">ER Diagram</text>
+  <rect x="52" y="198" width="122" height="24" rx="6" fill="transparent"/>
+  <text x="64" y="214" font-family="sans-serif" font-size="10" fill="#b4d2be" opacity="0.7">Lab Equipment</text>
+  <rect x="52" y="228" width="122" height="24" rx="6" fill="transparent"/>
+  <text x="64" y="244" font-family="sans-serif" font-size="10" fill="#b4d2be" opacity="0.7">Loan Requests</text>
+
+  <!-- KPI Row -->
+  <rect x="204" y="76" width="176" height="82" rx="10" fill="#093033" stroke="#8eb69b" stroke-opacity="0.22"/>
+  <text x="220" y="100" font-family="sans-serif" font-size="10" fill="#b4d2be" opacity="0.8">ACTIVE ASSETS</text>
+  <text x="220" y="136" font-family="sans-serif" font-size="26" font-weight="700" fill="#ffffff">1,428</text>
+  <rect x="318" y="120" width="46" height="18" rx="9" fill="#8eb69b" fill-opacity="0.2"/>
+  <text x="341" y="133" font-family="sans-serif" font-size="9" font-weight="700" fill="#8eb69b" text-anchor="middle">99.4%</text>
+
+  <rect x="394" y="76" width="176" height="82" rx="10" fill="#093033" stroke="#8eb69b" stroke-opacity="0.22"/>
+  <text x="410" y="100" font-family="sans-serif" font-size="10" fill="#b4d2be" opacity="0.8">QUERY LATENCY</text>
+  <text x="410" y="136" font-family="sans-serif" font-size="26" font-weight="700" fill="#8eb69b">14 ms</text>
+
+  <rect x="584" y="76" width="176" height="82" rx="10" fill="#093033" stroke="#8eb69b" stroke-opacity="0.22"/>
+  <text x="600" y="100" font-family="sans-serif" font-size="10" fill="#b4d2be" opacity="0.8">NORMALIZATION</text>
+  <text x="600" y="136" font-family="sans-serif" font-size="26" font-weight="700" fill="#ffffff">3NF</text>
+
+  <!-- ER Schema Visualization Card -->
+  <rect x="204" y="172" width="330" height="170" rx="10" fill="#051f20" stroke="#8eb69b" stroke-opacity="0.25"/>
+  <text x="220" y="194" font-family="sans-serif" font-size="10" font-weight="700" fill="#b4d2be">RELATIONAL SCHEMA (MYSQL)</text>
+  <line x1="305" y1="242" x2="365" y2="242" stroke="#8eb69b" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="455" y1="242" x2="480" y2="288" stroke="#479298" stroke-width="2"/>
+  <rect x="220" y="210" width="90" height="66" rx="6" fill="#0a393c" stroke="#8eb69b" stroke-opacity="0.5"/>
+  <rect x="220" y="210" width="90" height="18" rx="6" fill="#8eb69b"/>
+  <text x="265" y="223" font-family="sans-serif" font-size="9" font-weight="700" fill="#051f20" text-anchor="middle">STUDENTS</text>
+  <text x="228" y="242" font-family="monospace" font-size="8" fill="#f8fafc">PK matric_no</text>
+  <text x="228" y="256" font-family="monospace" font-size="8" fill="#b4d2be">faculty_id</text>
+  <text x="228" y="268" font-family="monospace" font-size="8" fill="#b4d2be">full_name</text>
+
+  <rect x="365" y="210" width="96" height="66" rx="6" fill="#0a393c" stroke="#479298" stroke-opacity="0.7"/>
+  <rect x="365" y="210" width="96" height="18" rx="6" fill="#479298"/>
+  <text x="413" y="223" font-family="sans-serif" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle">LOANS</text>
+  <text x="373" y="242" font-family="monospace" font-size="8" fill="#f8fafc">PK loan_id</text>
+  <text x="373" y="256" font-family="monospace" font-size="8" fill="#b4d2be">FK matric_no</text>
+  <text x="373" y="268" font-family="monospace" font-size="8" fill="#b4d2be">FK asset_id</text>
+
+  <rect x="425" y="286" width="96" height="46" rx="6" fill="#0a393c" stroke="#8eb69b" stroke-opacity="0.5"/>
+  <text x="473" y="303" font-family="sans-serif" font-size="9" font-weight="700" fill="#8eb69b" text-anchor="middle">LAB_ASSETS</text>
+  <text x="434" y="320" font-family="monospace" font-size="8" fill="#f8fafc">PK asset_id | qty</text>
+
+  <!-- Usage Chart Card -->
+  <rect x="548" y="172" width="212" height="170" rx="10" fill="#093033" stroke="#8eb69b" stroke-opacity="0.22"/>
+  <text x="564" y="194" font-family="sans-serif" font-size="10" font-weight="700" fill="#b4d2be">WEEKLY CHECKOUTS</text>
+  <rect x="572" y="275" width="20" height="48" rx="4" fill="#479298" opacity="0.65"/>
+  <rect x="602" y="250" width="20" height="73" rx="4" fill="#479298" opacity="0.8"/>
+  <rect x="632" y="225" width="20" height="98" rx="4" fill="#8eb69b"/>
+  <rect x="662" y="242" width="20" height="81" rx="4" fill="#479298" opacity="0.85"/>
+  <rect x="692" y="212" width="20" height="111" rx="4" fill="url(#accent)"/>
+  <rect x="722" y="258" width="20" height="65" rx="4" fill="#479298" opacity="0.7"/>
+
+  <!-- Bottom SQL Table -->
+  <rect x="204" y="356" width="556" height="104" rx="10" fill="#051c1d" stroke="#8eb69b" stroke-opacity="0.2"/>
+  <text x="220" y="378" font-family="monospace" font-size="10" fill="#8eb69b">SELECT s.matric_no, a.item_name, l.status FROM loans l JOIN lab_assets a ON l.asset_id = a.id;</text>
+  <line x1="216" y1="390" x2="746" y2="390" stroke="#8eb69b" stroke-opacity="0.18"/>
+  <text x="220" y="410" font-family="monospace" font-size="10" fill="#f8fafc">B032410081  |  Oscilloscope Tektronix TBS1052C  |  RETURNED</text>
+  <text x="220" y="430" font-family="monospace" font-size="10" fill="#b4d2be">B032410114  |  Arduino Mega 2560 Dev Kit        |  ACTIVE</text>
+  <text x="220" y="448" font-family="monospace" font-size="10" fill="#b4d2be">B032410209  |  Cisco Catalyst 2960 Switch       |  RESERVED</text>
+</svg>
