@@ -111,12 +111,28 @@
       <div class="ambient-beam" aria-hidden="true"></div>
 
       <div class="hero-container">
-        <div class="hero-headline-wrap">
-          <div class="hero-kicker">UTeM Computer Science &bull; Digital Portfolio</div>
-          <h1 class="hero-title">
-            <span class="name-line"><span class="name-text">RAHIMAN</span></span>
-            <span class="name-line"><span class="name-text">ROSLAN</span></span>
-          </h1>
+        <div class="hero-top-grid">
+          <div class="hero-headline-wrap">
+            <div class="hero-kicker">UTeM Computer Science &bull; Digital Portfolio</div>
+            <h1 class="hero-title">
+              <span class="name-line"><span class="name-text">RAHIMAN</span></span>
+              <span class="name-line"><span class="name-text">ROSLAN</span></span>
+            </h1>
+          </div>
+
+          <!-- Interactive Profile Portrait Card Beside Name -->
+          <div class="hero-portrait-wrap" id="hero-portrait-wrap">
+            <div class="hero-portrait-orbit" aria-hidden="true"></div>
+            <div class="hero-portrait-card" id="hero-portrait-card">
+              <div class="hero-portrait-frame">
+                <img src="assets/profile.jpg" alt="Formal portrait of Rahiman Roslan" class="hero-portrait-img">
+                <span class="project-origin-badge">Profile</span>
+              </div>
+              <div class="hero-portrait-meta">
+                <span class="portrait-meta-role">UTeM &bull; Software Dev</span>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="hero-bottom-row">
@@ -133,15 +149,6 @@
                   <polyline points="12 5 19 12 12 19"></polyline>
                 </svg>
               </a>
-              <button type="button" class="hero-cta-secondary" id="open-cv-hero">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                  <polyline points="14 2 14 8 20 8"></polyline>
-                  <line x1="16" y1="13" x2="8" y2="13"></line>
-                  <line x1="16" y1="17" x2="8" y2="17"></line>
-                </svg>
-                <span>Preview CV</span>
-              </button>
             </div>
           </div>
         </div>
@@ -175,8 +182,8 @@
 
             <div class="about-stats">
               <div class="stat-item">
-                <span class="stat-number">4+</span>
-                <span class="stat-label">Featured Works</span>
+                <span class="stat-number">2+</span>
+                <span class="stat-label">GitHub Projects</span>
               </div>
               <div class="stat-item">
                 <span class="stat-number">UTeM</span>
@@ -191,10 +198,9 @@
 
           <div class="about-card profile-snapshot-card">
             <div class="profile-header">
-              <div class="profile-monogram" aria-hidden="true">RR</div>
               <div>
                 <h3 class="profile-name">Rahiman Roslan</h3>
-                <p class="profile-role">B.Sc. Computer Science Student &bull; UTeM</p>
+                <p class="profile-role">Bachelor in Computer Science Student &bull; UTeM</p>
               </div>
             </div>
 
@@ -238,13 +244,6 @@
                 </div>
               </li>
             </ul>
-
-            <button type="button" class="cv-inline-btn" id="open-cv-about">
-              <span>Open Printable Resume / CV</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </button>
           </div>
         </div>
       </div>
@@ -314,21 +313,20 @@
       </div>
     </section>
 
-    <!-- PAGE 4: WORK PRODUCED / CREATED (PROJECTS + MULTIMEDIA + HCI) -->
+    <!-- PAGE 4: WORK PRODUCED / CREATED -->
     <section class="content-section" id="projects">
       <div class="section-container">
         <div class="section-badge">WORK PRODUCED</div>
         <h2 class="section-title">Selected Academic &amp; Freelance Projects</h2>
         <p class="section-subtitle">
-          A curated compilation of systems, interfaces, and prototypes produced at UTeM, MRSM, and in freelance client work. Click any project to inspect interactive demos &amp; HCI design rationale.
+          A curated compilation of systems and web interfaces produced during my studies at UTeM and freelance client work. Click any project to inspect interactive demos &amp; HCI design rationale.
         </p>
 
         <!-- Interactive Category Filter Tabs -->
         <div class="project-filters" role="tablist" aria-label="Filter projects by origin">
-          <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="all">All Works (4)</button>
-          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="utem">UTeM Coursework (2)</button>
+          <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="all">All Works (2)</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="utem">UTeM Project (1)</button>
           <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="freelance">Freelance (1)</button>
-          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="mrsm">Previous Institution (1)</button>
         </div>
 
         <div class="projects-grid" id="projects-grid">
@@ -375,7 +373,7 @@
             <div class="project-body">
               <div class="project-meta">
                 <span>AZ Coffee &bull; Setia Alam</span>
-                <span>2026</span>
+                <span>2025</span>
               </div>
               <h3>AZ Coffee Website</h3>
               <p>
@@ -396,68 +394,6 @@
                 <a href="https://github.com/rahimanroslan42-glitch/AzCoffeeWebsite" target="_blank" rel="noopener noreferrer" class="project-repo-btn" aria-label="View AZ Coffee Website on GitHub">
                   <span>GitHub</span>
                 </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 3: UTeM HCI Prototype -->
-          <article class="project-card" data-category="utem">
-            <div class="project-thumb">
-              <img src="assets/project-utem-hci.svg" alt="UTeM SmartCampus HCI room finder and mobile pass prototype" loading="lazy">
-              <span class="project-origin-badge">UTeM &bull; HCI Prototype</span>
-            </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span>Human-Computer Interaction</span>
-                <span>2026</span>
-              </div>
-              <h3>UTeM SmartCampus HCI App</h3>
-              <p>
-                High-fidelity desktop and mobile room-booking &amp; campus shuttle prototype validated with SUS usability testing (88/100) and WCAG AA contrast.
-              </p>
-              <div class="tag-group">
-                <span class="tag">Wireframe → Hi-Fi</span>
-                <span class="tag">SUS Testing</span>
-                <span class="tag">WCAG AA</span>
-              </div>
-              <div class="project-actions">
-                <button type="button" class="project-inspect-btn" data-project="utem-hci">
-                  <span>Compare Wireframe vs Hi-Fi</span>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <polyline points="9 18 15 12 9 6"></polyline>
-                  </svg>
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 4: MRSM Science Companion -->
-          <article class="project-card" data-category="mrsm">
-            <div class="project-thumb">
-              <img src="assets/project-mrsm-science.svg" alt="MRSM Pure Science formula explorer and wave plotter interface" loading="lazy">
-              <span class="project-origin-badge">MRSM &bull; Multimedia</span>
-            </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span>MRSM Kuala Krai</span>
-                <span>2022</span>
-              </div>
-              <h3>STEM Wave &amp; Formula Explorer</h3>
-              <p>
-                Interactive physics wave plotter and formula study tracker built for peer STEM revision, featuring live HTML5 Canvas visualization controls.
-              </p>
-              <div class="tag-group">
-                <span class="tag">HTML5 Canvas</span>
-                <span class="tag">JavaScript Math</span>
-                <span class="tag">Interactive UI</span>
-              </div>
-              <div class="project-actions">
-                <button type="button" class="project-inspect-btn" data-project="mrsm-science">
-                  <span>Launch Live Wave Simulator</span>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <polyline points="9 18 15 12 9 6"></polyline>
-                  </svg>
-                </button>
               </div>
             </div>
           </article>
@@ -647,7 +583,7 @@
                 </div>
                 <div>
                   <span class="info-label">Phone / WhatsApp</span>
-                  <span class="info-val">+60 12-345 6789 (Update with your number)</span>
+                  <a href="https://wa.me/601172481466?text=Hi%20Rahiman%2C%20I%20viewed%20your%20portfolio%20and%20would%20like%20to%20introduce%20myself%20before%20we%20chat.%0A%0AName%3A%20%0ACompany%20%2F%20Purpose%3A%20" target="_blank" rel="noopener noreferrer" class="info-val">+60 11-724 81466</a>
                 </div>
               </div>
 
@@ -660,7 +596,7 @@
                 </div>
                 <div>
                   <span class="info-label">Location</span>
-                  <span class="info-val">Durian Tunggal, Melaka (UTeM) &amp; Kelantan</span>
+                  <span class="info-val">Durian Tunggal, Melaka (UTeM) &amp;</span>
                 </div>
               </div>
 
@@ -678,50 +614,35 @@
               </div>
             </div>
 
+            <div class="contact-actions-block">
+              <div class="contact-actions-row">
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=rahimanroslan42@gmail.com&su=Portfolio%20Inquiry%20%E2%80%94%20Rahiman%20Roslan&body=Hi%20Rahiman%2C%0A%0AI%20came%20across%20your%20digital%20portfolio%20and%20would%20like%20to%20connect%20regarding..." target="_blank" rel="noopener noreferrer" class="contact-action-btn contact-btn-gmail">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                  <span>Message via Gmail</span>
+                </a>
+
+                <a href="https://wa.me/601172481466?text=Hi%20Rahiman%2C%20I%20viewed%20your%20portfolio%20and%20would%20like%20to%20introduce%20myself%20before%20we%20chat.%0A%0AName%3A%20%0ACompany%20%2F%20Purpose%3A%20" target="_blank" rel="noopener noreferrer" class="contact-action-btn contact-btn-whatsapp">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                  </svg>
+                  <span>Chat on WhatsApp</span>
+                </a>
+              </div>
+              <p class="contact-actions-note">WhatsApp opens with a pre-filled introduction message so you can introduce yourself before chatting.</p>
+            </div>
+
             <div class="social-links-row">
               <a href="https://github.com/rahimanroslan42-glitch" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="GitHub Profile">
                 <span>GitHub</span>
               </a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="LinkedIn Profile">
+              <a href="https://www.linkedin.com/in/rahiman-roslan-628aa2339/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="LinkedIn Profile">
                 <span>LinkedIn</span>
               </a>
-              <button type="button" class="social-pill social-pill-accent" id="open-cv-contact">
-                <span>Preview / Print CV</span>
-              </button>
             </div>
           </div>
-
-          <form class="contact-form" id="portfolio-contact-form" novalidate>
-            <div class="form-group">
-              <label for="name">Your Name</label>
-              <input type="text" id="name" name="name" placeholder="e.g. Aiman Hakim / Recruiter Name" required>
-            </div>
-
-            <div class="form-group">
-              <label for="email">Your Email</label>
-              <input type="email" id="email" name="email" placeholder="e.g. aiman@company.com" required>
-            </div>
-
-            <div class="form-group">
-              <label for="subject">Subject</label>
-              <input type="text" id="subject" name="subject" placeholder="Internship Opportunity / Freelance Inquiry" required>
-            </div>
-
-            <div class="form-group">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" rows="4"
-                placeholder="Tell me about the role, project scope, or timeline..." required></textarea>
-            </div>
-
-            <button type="submit" class="submit-btn" id="submit-btn">
-              <span>Send Message</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <line x1="22" y1="2" x2="11" y2="13"></line>
-                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-              </svg>
-            </button>
-            <div class="form-feedback" id="form-feedback" role="alert" aria-live="polite"></div>
-          </form>
         </div>
       </div>
     </section>
@@ -777,77 +698,6 @@
         <!-- Tab 3: HCI & Technical Rationale -->
         <div class="modal-tab-panel" data-tab-panel="hci" hidden>
           <div class="modal-hci-grid" id="modal-hci-grid"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- INTERACTIVE CV / RESUME MODAL -->
-  <div class="modal-backdrop" id="cv-modal" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title" hidden>
-    <div class="modal-panel modal-panel-cv">
-      <div class="modal-header">
-        <div>
-          <span class="modal-badge">Internship &amp; Job Application</span>
-          <h3 class="modal-title" id="cv-modal-title">Rahiman Roslan — Curriculum Vitae</h3>
-        </div>
-        <div class="cv-header-actions">
-          <button type="button" class="cv-print-btn" id="print-cv-btn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <polyline points="6 9 6 2 18 2 18 9"></polyline>
-              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-              <rect x="6" y="14" width="12" height="8"></rect>
-            </svg>
-            <span>Print / Save PDF</span>
-          </button>
-          <button type="button" class="modal-close-btn" id="close-cv-modal" aria-label="Close CV preview">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <div class="cv-sheet" id="cv-sheet">
-        <div class="cv-top">
-          <div>
-            <h4>RAHIMAN ROSLAN</h4>
-            <p class="cv-role-line">Full-Stack &amp; Database Developer &bull; UTeM Computer Science Student</p>
-          </div>
-          <div class="cv-contact-col">
-            <span>rahimanroslan42@gmail.com</span>
-            <span>Melaka &amp; Kelantan, Malaysia</span>
-            <span>github.com/rahimanroslan42-glitch</span>
-          </div>
-        </div>
-
-        <div class="cv-block">
-          <h5>Profile Summary</h5>
-          <p>Disciplined software development student at Universiti Teknikal Malaysia Melaka (UTeM) specializing in relational database architecture (MySQL/PostgreSQL) and responsive, human-centered web interfaces.</p>
-        </div>
-
-        <div class="cv-block">
-          <h5>Education</h5>
-          <ul>
-            <li><strong>Universiti Teknikal Malaysia Melaka (UTeM)</strong> (2023 – Present) — Bachelor of Computer Science (Software Development)</li>
-            <li><strong>MRSM Kuala Krai</strong> (2019 – 2022) — Pure Science &amp; STEM Track</li>
-            <li><strong>SMK Pengkalan Chepa 2</strong> (2016 – 2018) — Lower Secondary Education</li>
-          </ul>
-        </div>
-
-        <div class="cv-block">
-          <h5>Key Projects</h5>
-          <ul>
-            <li><strong>CampusRide Match (UTeM):</strong> Student commuter transport coordination platform built with Java HTTP backend, Supabase PostgreSQL (`users` &amp; `rides`), and WhatsApp sync.</li>
-            <li><strong>AZ Coffee Website (Freelance):</strong> Multi-page responsive café website (Setia Alam) with interactive menu filtering and editorial UI.</li>
-            <li><strong>UTeM SmartCampus HCI Prototype:</strong> Desktop &amp; mobile room-booking prototype (SUS 88/100, WCAG AA).</li>
-            <li><strong>STEM Wave &amp; Formula Explorer (MRSM):</strong> Interactive HTML5 Canvas wave simulator for STEM study.</li>
-          </ul>
-        </div>
-
-        <div class="cv-block">
-          <h5>Core Technical Stack</h5>
-          <p>Java, PostgreSQL (Supabase), MySQL, SQL Optimization, HTML5, CSS3, JavaScript (ES6+), Git/GitHub, WCAG Accessibility.</p>
         </div>
       </div>
     </div>

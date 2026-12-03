@@ -226,6 +226,33 @@ document.addEventListener('DOMContentLoaded', () => {
         ambientGlow.style.setProperty('--parallax-y', '0px');
       });
     }
+
+    // Interactive 3D tilt + spotlight on Home portrait
+    const portraitWrap = document.getElementById('hero-portrait-wrap');
+    const portraitCard = document.getElementById('hero-portrait-card');
+    if (portraitWrap && portraitCard) {
+      portraitWrap.addEventListener('pointermove', (e) => {
+        const rect = portraitCard.getBoundingClientRect();
+        const relX = (e.clientX - rect.left) / rect.width;
+        const relY = (e.clientY - rect.top) / rect.height;
+        const clampedX = Math.max(0, Math.min(1, relX));
+        const clampedY = Math.max(0, Math.min(1, relY));
+        const tiltY = (clampedX - 0.5) * 16;
+        const tiltX = (0.5 - clampedY) * 14;
+
+        portraitCard.style.setProperty('--tilt-x', `${tiltX.toFixed(2)}deg`);
+        portraitCard.style.setProperty('--tilt-y', `${tiltY.toFixed(2)}deg`);
+        portraitCard.style.setProperty('--spot-x', `${(clampedX * 100).toFixed(1)}%`);
+        portraitCard.style.setProperty('--spot-y', `${(clampedY * 100).toFixed(1)}%`);
+      });
+
+      portraitWrap.addEventListener('pointerleave', () => {
+        portraitCard.style.setProperty('--tilt-x', '0deg');
+        portraitCard.style.setProperty('--tilt-y', '0deg');
+        portraitCard.style.setProperty('--spot-x', '50%');
+        portraitCard.style.setProperty('--spot-y', '50%');
+      });
+    }
   }
 
   // 7. Project Category Filter Tabs
@@ -370,150 +397,6 @@ document.addEventListener('DOMContentLoaded', () => {
           });
         });
       }
-    },
-    'utem-hci': {
-      badge: 'UTeM Coursework • Human-Computer Interaction',
-      title: 'UTeM SmartCampus HCI Prototype',
-      img: 'assets/project-utem-hci.svg',
-      summary:
-        'High-fidelity campus room-booking and shuttle tracker prototype designed around Shneiderman’s Eight Golden Rules, Gestalt visual grouping, and WCAG AA accessibility.',
-      metrics: [
-        { value: '88 / 100', label: 'SUS Usability Score' },
-        { value: '3 Clicks', label: 'Room Booking Flow' },
-        { value: 'WCAG AA', label: 'Contrast Verified' }
-      ],
-      hci: [
-        {
-          heading: 'Information Organisation',
-          text: 'Card-sorted campus tasks into Map, Live Room Availability, and Quick QR Pass so students do not hunt through nested menus.'
-        },
-        {
-          heading: 'User-Interface Design',
-          text: 'Responsive desktop split-pane and thumb-friendly mobile bottom CTA ensure seamless use on laptops and phones.'
-        },
-        {
-          heading: 'Design Principles',
-          text: 'Applies Fitts’s Law (large primary booking button), clear affordances, and immediate confirmation feedback.'
-        },
-        {
-          heading: 'Usability Testing',
-          text: 'Iterated from low-fidelity wireframes to high-fidelity mockups after peer walkthroughs, achieving an 88/100 SUS score.'
-        }
-      ],
-      renderDemo(mount) {
-        mount.innerHTML = `
-          <div class="demo-card">
-            <h4>Interactive Wireframe ↔ High-Fidelity Comparison Slider</h4>
-            <p>Drag the slider below to compare the low-fidelity HCI wireframe blueprint against the final high-fidelity UI prototype.</p>
-            <div class="compare-stage">
-              <img src="assets/project-utem-hci.svg" alt="High-Fidelity UTeM SmartCampus UI">
-              <div class="compare-overlay" id="compare-overlay" style="width: 50%;">
-                <img src="assets/project-wireframe.svg" alt="Low-Fidelity Wireframe Blueprint">
-              </div>
-            </div>
-            <label class="demo-control-label">
-              <span>Wireframe Coverage: <strong id="compare-pct">50%</strong></span>
-              <input type="range" min="0" max="100" value="50" class="compare-range" id="compare-range" aria-label="Wireframe to high-fidelity comparison slider">
-            </label>
-          </div>
-        `;
-        const range = mount.querySelector('#compare-range');
-        const overlay = mount.querySelector('#compare-overlay');
-        const pct = mount.querySelector('#compare-pct');
-        range.addEventListener('input', () => {
-          overlay.style.width = `${range.value}%`;
-          pct.textContent = `${range.value}%`;
-        });
-      }
-    },
-    'mrsm-science': {
-      badge: 'Previous Institution • MRSM Kuala Krai',
-      title: 'STEM Wave & Formula Explorer',
-      img: 'assets/project-mrsm-science.svg',
-      summary:
-        'An interactive pure-science revision companion built during my MRSM years to visualize transverse wave equations and organize Additional Mathematics, Physics, and Chemistry formulas.',
-      metrics: [
-        { value: 'HTML5', label: 'Live Canvas Plotter' },
-        { value: '3 Subjects', label: 'AddMath, Physics, Chem' },
-        { value: 'Real-Time', label: 'Parameter Controls' }
-      ],
-      hci: [
-        {
-          heading: 'Multimedia Learning',
-          text: 'Direct manipulation sliders link mathematical variables (frequency, amplitude) directly to immediate visual wave feedback.'
-        },
-        {
-          heading: 'Information Organisation',
-          text: 'Color-coded formula cards grouped by subject reduce revision clutter during exam preparation.'
-        },
-        {
-          heading: 'Design Principles',
-          text: 'Applies Shneiderman’s direct manipulation principle: users learn physics relationships by dragging controls rather than reading static text.'
-        },
-        {
-          heading: 'Technical Foundation',
-          text: 'Pure JavaScript trigonometry rendered at 60fps on HTML5 Canvas with zero external charting libraries.'
-        }
-      ],
-      renderDemo(mount) {
-        mount.innerHTML = `
-          <div class="demo-card">
-            <h4>Live HTML5 Canvas Wave Simulator</h4>
-            <p>Adjust frequency and amplitude to see real-time physics visualization: <code id="wave-eq">y(x) = 45 sin(2.0x)</code></p>
-            <div class="demo-controls-row">
-              <label class="demo-control-label">
-                <span>Amplitude: <strong id="amp-val">45</strong> px</span>
-                <input type="range" min="15" max="75" value="45" id="wave-amp" class="compare-range">
-              </label>
-              <label class="demo-control-label">
-                <span>Frequency: <strong id="freq-val">2.0</strong> Hz</span>
-                <input type="range" min="1" max="6" step="0.5" value="2" id="wave-freq" class="compare-range">
-              </label>
-            </div>
-            <canvas id="wave-canvas" class="wave-canvas" width="760" height="220"></canvas>
-          </div>
-        `;
-        const canvas = mount.querySelector('#wave-canvas');
-        const ctx = canvas.getContext('2d');
-        const ampInput = mount.querySelector('#wave-amp');
-        const freqInput = mount.querySelector('#wave-freq');
-        const ampVal = mount.querySelector('#amp-val');
-        const freqVal = mount.querySelector('#freq-val');
-        const waveEq = mount.querySelector('#wave-eq');
-
-        const drawWave = () => {
-          const amp = Number(ampInput.value);
-          const freq = Number(freqInput.value);
-          ampVal.textContent = amp;
-          freqVal.textContent = freq.toFixed(1);
-          waveEq.textContent = `y(x) = ${amp} sin(${freq.toFixed(1)}x)`;
-
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          // Grid axis
-          ctx.strokeStyle = 'rgba(142, 182, 155, 0.18)';
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(0, canvas.height / 2);
-          ctx.lineTo(canvas.width, canvas.height / 2);
-          ctx.stroke();
-
-          // Primary wave
-          ctx.strokeStyle = '#8eb69b';
-          ctx.lineWidth = 3;
-          ctx.beginPath();
-          for (let x = 0; x <= canvas.width; x += 2) {
-            const rad = (x / canvas.width) * Math.PI * 2 * freq;
-            const y = canvas.height / 2 + Math.sin(rad) * amp;
-            if (x === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-          }
-          ctx.stroke();
-        };
-
-        ampInput.addEventListener('input', drawWave);
-        freqInput.addEventListener('input', drawWave);
-        drawWave();
-      }
     }
   };
 
@@ -598,89 +481,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target === projectModal) closeProjectModal();
   });
 
-  // 9. Printable CV / Resume Modal
-  const cvModal = document.getElementById('cv-modal');
-  const closeCvModalBtn = document.getElementById('close-cv-modal');
-  const printCvBtn = document.getElementById('print-cv-btn');
-  const cvTriggers = document.querySelectorAll('#open-cv-hero, #open-cv-about, #open-cv-contact');
-
-  const openCvModal = (triggerEl) => {
-    if (!cvModal) return;
-    lastFocusedTrigger = triggerEl || null;
-    cvModal.hidden = false;
-    document.body.style.overflow = 'hidden';
-    closeCvModalBtn?.focus();
-  };
-
-  const closeCvModal = () => {
-    if (!cvModal || cvModal.hidden) return;
-    cvModal.hidden = true;
-    document.body.style.overflow = '';
-    lastFocusedTrigger?.focus();
-  };
-
-  cvTriggers.forEach(btn => {
-    btn.addEventListener('click', () => openCvModal(btn));
-  });
-  closeCvModalBtn?.addEventListener('click', closeCvModal);
-  cvModal?.addEventListener('click', (e) => {
-    if (e.target === cvModal) closeCvModal();
-  });
-  printCvBtn?.addEventListener('click', () => window.print());
-
-  // Global Escape handler for drawer and modals
+  // Global Escape handler for drawer and modal
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     if (mobileDrawer?.classList.contains('open')) closeMobileDrawer();
     if (projectModal && !projectModal.hidden) closeProjectModal();
-    if (cvModal && !cvModal.hidden) closeCvModal();
   });
-
-  // 10. Interactive Contact Form Validation & Feedback (Error Prevention)
-  const contactForm = document.getElementById('portfolio-contact-form');
-  if (contactForm) {
-    contactForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const feedback = document.getElementById('form-feedback');
-      const submitBtn = document.getElementById('submit-btn');
-      const nameVal = document.getElementById('name')?.value.trim() || '';
-      const emailVal = document.getElementById('email')?.value.trim() || '';
-      const subjectVal = document.getElementById('subject')?.value.trim() || '';
-      const messageVal = document.getElementById('message')?.value.trim() || '';
-
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!nameVal || !emailVal || !subjectVal || !messageVal) {
-        if (feedback) {
-          feedback.textContent = 'Please complete all required fields before sending your message.';
-          feedback.className = 'form-feedback error';
-        }
-        return;
-      }
-
-      if (!emailRegex.test(emailVal)) {
-        if (feedback) {
-          feedback.textContent = 'Please enter a valid email address (for example: name@domain.com).';
-          feedback.className = 'form-feedback error';
-        }
-        return;
-      }
-
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.style.opacity = '0.75';
-      }
-
-      setTimeout(() => {
-        if (feedback) {
-          feedback.textContent = `Thanks, ${nameVal}! Your message has been recorded in this prototype and I'll respond shortly.`;
-          feedback.className = 'form-feedback success';
-        }
-        contactForm.reset();
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.style.opacity = '';
-        }
-      }, 300);
-    });
-  }
 });
