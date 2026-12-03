@@ -253,60 +253,120 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 8. Project Case-Study Data & Interactive Modal
   const PROJECT_DATA = {
-    'utem-dbms': {
-      badge: 'UTeM Coursework • Database Systems',
-      title: 'UTeM Lab & Equipment Inventory DBMS',
-      img: 'assets/project-utem-dbms.svg',
+    campusride: {
+      badge: 'UTeM Coursework • Java + Supabase PostgreSQL',
+      title: 'CampusRide Match — UTeM Student Commuter Platform',
+      img: 'assets/project-campusride.png',
+      repoUrl: 'https://github.com/rahimanroslan42-glitch/CampusRide',
       summary:
-        'Designed a normalized 3NF MySQL relational database and web portal for tracking FTMK laboratory equipment loans, maintenance logs, and student checkout status with indexed queries.',
+        'A peer-to-peer student commuter coordination web platform developed for Universiti Teknikal Malaysia Melaka (UTeM). Connects off-campus student drivers and passengers across faculty zones (FTMK, FKE, FKEKK, FKM, FKP, FPTT) with role-based views, WhatsApp coordination, and dual-mode Supabase PostgreSQL + in-memory persistence.',
       metrics: [
-        { value: '3NF', label: 'Schema Normalization' },
-        { value: '14 ms', label: 'Avg Indexed Query Time' },
-        { value: '12 Tables', label: 'Referential Integrity' }
+        { value: '3 Roles', label: 'Driver / Passenger / Staff' },
+        { value: '7 Tests', label: 'Given-When-Then Suite' },
+        { value: '5 Indexes', label: 'PostgreSQL Optimization' }
       ],
       hci: [
         {
           heading: 'Information Organisation',
-          text: 'Grouped inventory tasks into clear workbench views (Assets, Active Loans, ER Schema) so lab technicians locate overdue items in two clicks.'
+          text: 'Structured into 4 clear tabs (Notice Board, Post Ride/Request, Status & Seat Tracker, Project Hub & Reports) with faculty-zone and residential-area filters.'
         },
         {
-          heading: 'UI & Error Prevention',
-          text: 'Foreign-key constraints and inline form validation prevent invalid matric numbers or double-booking damaged equipment.'
+          heading: 'User-Interface Design',
+          text: 'One-click Morning Lecture Peak (7:00–9:30 AM) priority filter and pre-filled WhatsApp Contact buttons eliminate manual group-chat scrolling.'
         },
         {
           heading: 'Database Architecture',
-          text: 'Composite indexes on (matric_no, loan_status) and normalized lookup tables eliminate update anomalies across 1,400+ lab items.'
+          text: 'Normalized PostgreSQL users and rides tables (`supabase_schema.sql`) with foreign keys, indexed reference_code lookups, RLS policies, and pg_cron auto-expiry.'
         },
         {
           heading: 'Design Principles',
-          text: 'Status badges use consistent color + text labels (Returned, Active, Reserved) so status never relies on color alone.'
+          text: 'Enforces the Zero-Seat Auto-Transition Rule (0 seats automatically marks a ride BOOKED) and prevents invalid reference-code crashes.'
         }
       ],
       renderDemo(mount) {
         mount.innerHTML = `
           <div class="demo-card">
-            <h4>Interactive SQL Query Preview</h4>
-            <p>Select a query preset to inspect how the normalized UTeM lab schema retrieves real-time records.</p>
+            <h4>Interactive Supabase PostgreSQL Query Explorer (CampusRide Schema)</h4>
+            <p>Inspect real SQL queries and schema logic from <code>supabase_schema.sql</code> used by CampusRide Match.</p>
             <div class="sql-preset-btns">
-              <button type="button" class="sql-preset-btn active" data-sql="active">Active Student Loans</button>
-              <button type="button" class="sql-preset-btn" data-sql="overdue">Low-Stock Lab Kits</button>
-              <button type="button" class="sql-preset-btn" data-sql="summary">Faculty Usage Summary</button>
+              <button type="button" class="sql-preset-btn active" data-sql="board">Notice Board (Morning Peak)</button>
+              <button type="button" class="sql-preset-btn" data-sql="tracker">Reference Code Lookup</button>
+              <button type="button" class="sql-preset-btn" data-sql="cron">Auto-Expire Function</button>
             </div>
             <pre class="sql-output-box" id="sql-output-box"></pre>
           </div>
         `;
         const presets = {
-          active: `SELECT s.matric_no, a.item_name, l.due_date, l.status\nFROM loans l\nJOIN students s ON l.matric_no = s.matric_no\nJOIN lab_assets a ON l.asset_id = a.asset_id\nWHERE l.status = 'ACTIVE';\n\n-- Result (2 rows, 11 ms)\nB032410114 | Arduino Mega 2560 Dev Kit | 2026-12-08 | ACTIVE\nB032410209 | Cisco Catalyst 2960 Switch | 2026-12-10 | ACTIVE`,
-          overdue: `SELECT asset_code, item_name, available_qty\nFROM lab_assets\nWHERE available_qty <= 3\nORDER BY available_qty ASC;\n\n-- Result (2 rows, 8 ms)\nFTMK-OSC-04 | Tektronix TBS1052C Oscilloscope | 2 left\nFTMK-NET-12 | Fiber Optic Splicing Kit        | 3 left`,
-          summary: `SELECT f.faculty_code, COUNT(l.loan_id) AS total_loans\nFROM faculties f\nLEFT JOIN students s ON f.faculty_id = s.faculty_id\nLEFT JOIN loans l ON s.matric_no = l.matric_no\nGROUP BY f.faculty_code;\n\n-- Result (3 rows, 14 ms)\nFTMK | 412 loans\nFKE  | 189 loans\nFTKEE| 124 loans`
+          board: `SELECT reference_code, type, origin_area, destination_zone, departure_time, seats_available\nFROM public.rides\nWHERE status = 'AVAILABLE' AND morning_peak = true\nORDER BY departure_time ASC;\n\n-- Sample Output\nCRM-D1011 | OFFER   | Bukit Beruang | FTMK | 07:45 AM | 2 seats\nCRM-R2011 | REQUEST | MITC          | FTMK | 08:00 AM | 1 seat`,
+          tracker: `SELECT r.reference_code, r.status, r.seats_available, u.full_name\nFROM public.rides r\nLEFT JOIN public.users u ON r.user_id = u.id\nWHERE r.reference_code = 'CRM-D1011';\n\n-- Indexed via idx_rides_refcode\nCRM-D1011 | AVAILABLE | 2 | Muhammad Rahiman (Student Driver)`,
+          cron: `CREATE OR REPLACE FUNCTION cancel_expired_rides()\nRETURNS void AS $$\n  UPDATE public.rides\n  SET status = 'CANCELLED', updated_at = NOW()\n  WHERE status = 'AVAILABLE'\n  AND TO_TIMESTAMP(departure_time, 'HH12:MI AM') AT TIME ZONE 'Asia/Kuala_Lumpur'\n      < NOW() AT TIME ZONE 'Asia/Kuala_Lumpur';\n$$ LANGUAGE sql;`
         };
         const out = mount.querySelector('#sql-output-box');
-        out.textContent = presets.active;
+        out.textContent = presets.board;
         mount.querySelectorAll('.sql-preset-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             mount.querySelectorAll('.sql-preset-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             out.textContent = presets[btn.dataset.sql];
+          });
+        });
+      }
+    },
+    azcoffee: {
+      badge: 'Freelance Client Project • HTML5 / CSS3 / JavaScript',
+      title: 'AZ Coffee Website — Setia Alam Café Portal',
+      img: 'assets/project-azcoffee.jpg',
+      repoUrl: 'https://github.com/rahimanroslan42-glitch/AzCoffeeWebsite',
+      summary:
+        'Freelance website developed for AZ Coffee in Setia Alam, Shah Alam. Designed with a warm specialty-coffee editorial palette, multi-page navigation (Home, About Us, Menu, Log In), interactive category filtering (Breakfast, Lunch, Pizza, Side, Beverages), and Crowd Favourites highlight cards.',
+      metrics: [
+        { value: '4 Pages', label: 'Home, About, Menu, Login' },
+        { value: '5 Categories', label: 'Interactive Menu Filter' },
+        { value: 'Responsive', label: 'Mobile Drawer & Grid' }
+      ],
+      hci: [
+        {
+          heading: 'Information Organisation',
+          text: 'Organized café offerings into 5 clear menu categories (Breakfast, Lunch, Pizza, Side, Beverages) accessible from both the navbar dropdown and filter bar.'
+        },
+        {
+          heading: 'User-Interface Design',
+          text: 'Warm espresso dark background paired with Playfair Display headings and Inter body copy creates strong visual hierarchy and appetizing readability.'
+        },
+        {
+          heading: 'Interaction & Navigation',
+          text: 'URL hash synchronization (`history.replaceState`) and animated filter tabs let customers jump directly to Beverages or Pizza without page reloads.'
+        },
+        {
+          heading: 'Design Principles',
+          text: 'Clear primary vs. secondary button hierarchy ("Explore Our Menu" vs. "Visit Our Café") guides first-time visitors immediately.'
+        }
+      ],
+      renderDemo(mount) {
+        mount.innerHTML = `
+          <div class="demo-card">
+            <h4>Interactive AZ Coffee Menu Category Simulator</h4>
+            <p>Preview the category-filtering interaction from <code>AzCoffeeWebsite/script.js</code> for Setia Alam café visitors.</p>
+            <div class="sql-preset-btns" id="az-menu-btns">
+              <button type="button" class="sql-preset-btn active" data-cat="beverages">Beverages</button>
+              <button type="button" class="sql-preset-btn" data-cat="pizza">Artisanal Pizza</button>
+              <button type="button" class="sql-preset-btn" data-cat="breakfast">All-Day Breakfast</button>
+            </div>
+            <div class="sql-output-box" id="az-menu-output"></div>
+          </div>
+        `;
+        const items = {
+          beverages: `#beverages — Signature Coffee & Drinks\n• Seasalt Latte       | Hot RM 11.90 • Cold RM 12.90\n• Buttercream Latte   | Hot RM 11.90 • Cold RM 12.90`,
+          pizza: `#pizza — Artisanal Hand-Stretched Pizzas\n• Classic Margherita  | Fresh mozzarella & basil\n• Smoked Beef Pepperoni | House tomato reduction`,
+          breakfast: `#breakfast — Morning Comfort Plates\n• Big Breakfast Platter | Sourdough, eggs & hash\n• Kaya Butter Toast Set | Paired with Kopi / Latte`
+        };
+        const out = mount.querySelector('#az-menu-output');
+        out.textContent = items.beverages;
+        mount.querySelectorAll('#az-menu-btns .sql-preset-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            mount.querySelectorAll('#az-menu-btns .sql-preset-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            out.textContent = items[btn.dataset.cat];
           });
         });
       }
@@ -363,62 +423,6 @@ document.addEventListener('DOMContentLoaded', () => {
         range.addEventListener('input', () => {
           overlay.style.width = `${range.value}%`;
           pct.textContent = `${range.value}%`;
-        });
-      }
-    },
-    'freelance-web': {
-      badge: 'Freelance Client Project • Full-Stack Web',
-      title: 'Seri Studio Booking & Catalog Portal',
-      img: 'assets/project-freelance-web.svg',
-      summary:
-        'Built a responsive web catalog and booking platform for a local studio client, combining luxury visual branding with PostgreSQL transaction locks to prevent overlapping appointments.',
-      metrics: [
-        { value: '98 / 100', label: 'Lighthouse Performance' },
-        { value: '0', label: 'Double-Bookings' },
-        { value: 'Mobile-1st', label: 'Responsive Grid' }
-      ],
-      hci: [
-        {
-          heading: 'Information Organisation',
-          text: 'Three-step progressive booking flow (Package → Date/Slot → Confirmation) reduces cognitive load for first-time visitors.'
-        },
-        {
-          heading: 'Database Reliability',
-          text: 'PostgreSQL unique constraints on (booking_date, slot_time) guarantee atomic slot reservation even under concurrent requests.'
-        },
-        {
-          heading: 'Visual Consistency',
-          text: 'Unified spacing tokens, accessible sage-on-dark-teal CTAs, and transparent RM pricing cards build client trust.'
-        },
-        {
-          heading: 'Added Value',
-          text: 'Automated booking summary receipts and a lightweight admin CRUD dashboard replaced manual spreadsheet tracking.'
-        }
-      ],
-      renderDemo(mount) {
-        mount.innerHTML = `
-          <div class="demo-card">
-            <h4>Interactive Slot-Locking Booking Simulator</h4>
-            <p>Test how the booking UI handles available vs. PostgreSQL-locked appointment slots.</p>
-            <div class="sql-preset-btns" id="slot-btns">
-              <button type="button" class="sql-preset-btn active" data-slot="10:30 AM" data-status="available">15 Dec • 10:30 AM (Available)</button>
-              <button type="button" class="sql-preset-btn" data-slot="02:00 PM" data-status="locked">15 Dec • 02:00 PM (Booked)</button>
-              <button type="button" class="sql-preset-btn" data-slot="04:30 PM" data-status="available">15 Dec • 04:30 PM (Available)</button>
-            </div>
-            <div class="sql-output-box" id="slot-feedback">Selected 10:30 AM — Slot is AVAILABLE. Ready for PostgreSQL INSERT with UNIQUE(date, slot) lock.</div>
-          </div>
-        `;
-        const feedback = mount.querySelector('#slot-feedback');
-        mount.querySelectorAll('#slot-btns .sql-preset-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            mount.querySelectorAll('#slot-btns .sql-preset-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            if (btn.dataset.status === 'locked') {
-              feedback.textContent = `Blocked ${btn.dataset.slot} — Slot already locked in PostgreSQL. Error prevented before form submission.`;
-            } else {
-              feedback.textContent = `Selected ${btn.dataset.slot} — Slot is AVAILABLE. Ready for PostgreSQL INSERT with UNIQUE(date, slot) lock.`;
-            }
-          });
         });
       }
     },
@@ -560,6 +564,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const interactiveMount = document.getElementById('modal-interactive-mount');
     data.renderDemo(interactiveMount);
+
+    const repoWrap = document.getElementById('modal-repo-wrap');
+    const repoLink = document.getElementById('modal-repo-link');
+    if (repoWrap && repoLink) {
+      if (data.repoUrl) {
+        repoLink.href = data.repoUrl;
+        repoWrap.hidden = false;
+      } else {
+        repoWrap.hidden = true;
+      }
+    }
 
     setModalTab('overview');
     projectModal.hidden = false;
