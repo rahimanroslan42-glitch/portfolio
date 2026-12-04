@@ -329,6 +329,107 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // 6c. Hobby 9:16 Polaroid Stacks Click-to-Shuffle & Video Sound Toggle
+  document.querySelectorAll('[data-hobby-shuffle]').forEach(stage => {
+    const deck = stage.querySelector('.hobby-deck');
+    if (!deck) return;
+    const cards = Array.from(deck.querySelectorAll('.hobby-polaroid-frame'));
+    const total = cards.length;
+    let current = 0;
+    let shuffling = false;
+
+    const shuffleHobby = () => {
+      if (shuffling || total < 2) return;
+      const topCard = cards[current];
+      shuffling = true;
+      topCard.classList.add('is-shuffling');
+
+      setTimeout(() => {
+        topCard.classList.remove('is-shuffling');
+        current = (current + 1) % total;
+        cards.forEach((card, idx) => {
+          card.dataset.stack = String((idx - current + total) % total);
+        });
+        shuffling = false;
+      }, 240);
+    };
+
+    deck.addEventListener('click', shuffleHobby);
+    deck.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        shuffleHobby();
+      }
+    });
+  });
+
+  const exploreVideo = document.getElementById('hobby-explore-video');
+  const soundBtn = document.getElementById('hobby-sound-btn');
+  const playFallback = document.getElementById('hobby-play-fallback');
+  if (exploreVideo && soundBtn) {
+    exploreVideo.muted = true;
+    exploreVideo.defaultMuted = true;
+    exploreVideo.playsInline = true;
+    exploreVideo.loop = true;
+
+    const tryAutoPlay = () => {
+      const playPromise = exploreVideo.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(() => {
+            if (playFallback) playFallback.hidden = true;
+          })
+          .catch(() => {
+            if (playFallback) playFallback.hidden = false;
+          });
+      }
+    };
+
+    tryAutoPlay();
+    exploreVideo.addEventListener('loadeddata', tryAutoPlay, { once: true });
+    exploreVideo.addEventListener('playing', () => {
+      if (playFallback) playFallback.hidden = true;
+    });
+
+    if ('IntersectionObserver' in window) {
+      const videoObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting && exploreVideo.paused) {
+              tryAutoPlay();
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+      videoObserver.observe(exploreVideo);
+    }
+
+    soundBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      exploreVideo.muted = !exploreVideo.muted;
+      soundBtn.textContent = exploreVideo.muted ? 'Muted' : 'Sound On';
+      if (exploreVideo.paused) {
+        exploreVideo.play().catch(() => {});
+      }
+    });
+
+    const toggleVideoPlayback = () => {
+      if (exploreVideo.paused) {
+        exploreVideo.play().catch(() => {});
+      } else {
+        exploreVideo.pause();
+        if (playFallback) playFallback.hidden = false;
+      }
+    };
+
+    exploreVideo.addEventListener('click', toggleVideoPlayback);
+    playFallback?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      exploreVideo.play().catch(() => {});
+    });
+  }
+
   // 7. Project Category Filter Tabs
   const filterButtons = document.querySelectorAll('.filter-btn');
   const projectCards = document.querySelectorAll('.project-card');
@@ -518,9 +619,6 @@ document.addEventListener('DOMContentLoaded', () => {
     hciMount.innerHTML = data.hci
       .map(item => `<div class="modal-hci-card"><h4>${item.heading}</h4><p>${item.text}</p></div>`)
       .join('');
-
-    const interactiveMount = document.getElementById('modal-interactive-mount');
-    data.renderDemo(interactiveMount);
 
     const repoWrap = document.getElementById('modal-repo-wrap');
     const repoLink = document.getElementById('modal-repo-link');

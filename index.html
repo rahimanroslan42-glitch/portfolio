@@ -4,10 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Personal digital e-Portfolio of Rahiman Roslan — UTeM Software Development & Database Engineering student showcasing academic history, full-stack and HCI projects, technical skills, and personal qualities.">
+  <meta name="description" content="Personal digital e-Portfolio of Rahiman Roslan — UTeM Software Development & Database Engineering student showcasing academic history, full-stack and projects, technical skills, and personal qualities.">
   <title>Rahiman Roslan | Digital e-Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
     rel="stylesheet">
@@ -265,35 +266,90 @@
               <span class="about-sub-badge">OFF THE CLOCK</span>
               <h3>My Hobbies &amp; Interests</h3>
             </div>
-            <p>Outside coursework and coding, these are the activities that keep me creative, energized, and balanced:</p>
-            <div class="hobby-list">
-              <div class="hobby-pill-card">
-                <span class="hobby-dot" aria-hidden="true"></span>
-                <div>
-                  <strong>Photography &amp; Visuals</strong>
-                  <p>Capturing campus moments and framing clean compositions.</p>
+            <p>Outside coding, I recharge through <strong>photography</strong>, <strong>exploring new places</strong>, and <strong>café hunting</strong>. Hover to zoom or click a stack to shuffle!</p>
+
+            <div class="hobby-polaroid-trio">
+              <!-- Hobby 1: Photography (2 Shuffling 9:16 Photos) -->
+              <div class="hobby-stack-col">
+                <div class="hobby-polaroid-stage hobby-tilt-left" data-hobby-shuffle>
+                  <div class="hobby-back-layer" aria-hidden="true"></div>
+                  <div class="hobby-tape" aria-hidden="true"></div>
+
+                  <div class="hobby-deck" role="button" tabindex="0" aria-label="Click to shuffle Photography hobby photos">
+                    <figure class="hobby-polaroid-frame" data-stack="0">
+                      <div class="hobby-media-box">
+                        <img src="assets/hobby-photo-1.jpg" alt="Kitten peeking through grass photography shot" class="hobby-media" loading="lazy">
+                      </div>
+                      <figcaption class="hobby-polaroid-caption">
+                        <span>Photography</span>
+                        <span class="hobby-cap-sub">1 / 2</span>
+                      </figcaption>
+                    </figure>
+
+                    <figure class="hobby-polaroid-frame" data-stack="1">
+                      <div class="hobby-media-box">
+                        <img src="assets/hobby-photo-2.jpg" alt="Ocean waves crashing at golden sunset" class="hobby-media" loading="lazy">
+                      </div>
+                      <figcaption class="hobby-polaroid-caption">
+                        <span>Photography</span>
+                        <span class="hobby-cap-sub">2 / 2</span>
+                      </figcaption>
+                    </figure>
+                  </div>
                 </div>
+                <span class="hobby-stack-label">01 &bull; Photography</span>
               </div>
-              <div class="hobby-pill-card">
-                <span class="hobby-dot" aria-hidden="true"></span>
-                <div>
-                  <strong>Web &amp; UI Tinkering</strong>
-                  <p>Experimenting with layouts, animations, and modern CSS.</p>
+
+              <!-- Hobby 2: Exploring Something New (9:16 Video) -->
+              <div class="hobby-stack-col">
+                <div class="hobby-polaroid-stage hobby-tilt-mid" id="hobby-explore-stage">
+                  <div class="hobby-back-layer" aria-hidden="true"></div>
+                  <div class="hobby-tape" aria-hidden="true"></div>
+
+                  <div class="hobby-deck hobby-deck-video">
+                    <figure class="hobby-polaroid-frame" data-stack="0">
+                      <div class="hobby-media-box">
+                        <img src="assets/hobby-explore-fixed.gif" alt="Short clip of exploring new places" class="hobby-media">
+                      </div>
+                      <figcaption class="hobby-polaroid-caption">
+                        <span>Exploring</span>
+                        <span class="hobby-cap-sub">Reel</span>
+                      </figcaption>
+                    </figure>
+                  </div>
                 </div>
+                <span class="hobby-stack-label">02 &bull; Exploring New Things</span>
               </div>
-              <div class="hobby-pill-card">
-                <span class="hobby-dot" aria-hidden="true"></span>
-                <div>
-                  <strong>Music &amp; Playlists</strong>
-                  <p>Discovering chill tracks for late-night coding sessions.</p>
+
+              <!-- Hobby 3: Café Hunting (2 Shuffling 9:16 Photos) -->
+              <div class="hobby-stack-col">
+                <div class="hobby-polaroid-stage hobby-tilt-right" data-hobby-shuffle>
+                  <div class="hobby-back-layer" aria-hidden="true"></div>
+                  <div class="hobby-tape" aria-hidden="true"></div>
+
+                  <div class="hobby-deck" role="button" tabindex="0" aria-label="Click to shuffle Café Hunting photos">
+                    <figure class="hobby-polaroid-frame" data-stack="0">
+                      <div class="hobby-media-box">
+                        <img src="assets/hobby-cafe-1.jpg" alt="Thai noodles and iced tea at Thong Cha" class="hobby-media" loading="lazy">
+                      </div>
+                      <figcaption class="hobby-polaroid-caption">
+                        <span>Caf&eacute; Hunting</span>
+                        <span class="hobby-cap-sub">1 / 2</span>
+                      </figcaption>
+                    </figure>
+
+                    <figure class="hobby-polaroid-frame" data-stack="1">
+                      <div class="hobby-media-box">
+                        <img src="assets/hobby-cafe-2.jpg" alt="Creamy mushroom pasta and iced drinks on wooden cafe table" class="hobby-media" loading="lazy">
+                      </div>
+                      <figcaption class="hobby-polaroid-caption">
+                        <span>Caf&eacute; Hunting</span>
+                        <span class="hobby-cap-sub">2 / 2</span>
+                      </figcaption>
+                    </figure>
+                  </div>
                 </div>
-              </div>
-              <div class="hobby-pill-card">
-                <span class="hobby-dot" aria-hidden="true"></span>
-                <div>
-                  <strong>Café &amp; Exploring</strong>
-                  <p>Finding cozy spots to recharge, brainstorm, and learn.</p>
-                </div>
+                <span class="hobby-stack-label">03 &bull; Caf&eacute; Hunting</span>
               </div>
             </div>
           </div>
@@ -306,19 +362,24 @@
               </span>
               <h3>My Coding &amp; Chill Soundtrack</h3>
             </div>
-            <p>Music keeps my workflow steady during database modeling and front-end builds. Ready for your Spotify playlist embed:</p>
+            <p>Music keeps my workflow steady during database modeling and front-end builds. Listen to my go-to coding &amp; chill playlist right here:</p>
             <div class="spotify-embed-box" id="spotify-playlist-slot">
-              <div class="spotify-placeholder">
-                <div class="spotify-icon-circle" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm4.59 14.42a.62.62 0 0 1-.85.21c-2.34-1.43-5.29-1.75-8.76-.96a.62.62 0 0 1-.28-1.22c3.8-.87 7.06-.5 9.68 1.11a.62.62 0 0 1 .21.86zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.68-1.65-6.77-2.13-9.94-1.16a.78.78 0 1 1-.46-1.49c3.62-1.1 8.12-.57 11.2 1.33a.78.78 0 0 1 .27 1.06zm.11-2.83c-3.21-1.91-8.52-2.08-11.58-1.15a.94.94 0 1 1-.55-1.79c3.52-1.07 9.38-.86 13.09 1.34a.94.94 0 0 1-.96 1.6z"/>
-                  </svg>
-                </div>
-                <div>
-                  <strong>Drop Your Spotify Playlist Link</strong>
-                  <p>Share your Spotify playlist URL and I'll embed the live interactive player right here.</p>
-                </div>
-              </div>
+              <iframe
+                class="spotify-iframe"
+                src="https://open.spotify.com/embed/playlist/6fbahWPq1I5I5c4jyFRGVR?utm_source=generator&amp;theme=0"
+                title="Rahiman's Coding and Chill Spotify Playlist"
+                width="100%"
+                height="360"
+                frameborder="0"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"></iframe>
+              <a href="https://open.spotify.com/playlist/6fbahWPq1I5I5c4jyFRGVR?si=f23d93eaf60b4fac"
+                target="_blank" rel="noopener noreferrer" class="spotify-open-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm4.59 14.42a.62.62 0 0 1-.85.21c-2.34-1.43-5.29-1.75-8.76-.96a.62.62 0 0 1-.28-1.22c3.8-.87 7.06-.5 9.68 1.11a.62.62 0 0 1 .21.86zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.68-1.65-6.77-2.13-9.94-1.16a.78.78 0 1 1-.46-1.49c3.62-1.1 8.12-.57 11.2 1.33a.78.78 0 0 1 .27 1.06zm.11-2.83c-3.21-1.91-8.52-2.08-11.58-1.15a.94.94 0 1 1-.55-1.79c3.52-1.07 9.38-.86 13.09 1.34a.94.94 0 0 1-.96 1.6z"/>
+                </svg>
+                <span>Open Full Playlist in Spotify</span>
+              </a>
             </div>
           </div>
         </div>
@@ -336,7 +397,7 @@
           <div class="timeline-item">
             <div class="timeline-dot"></div>
             <div class="timeline-content">
-              <span class="timeline-year">2023 – Present &bull; Bachelor's Degree</span>
+              <span class="timeline-year">2024 – Present &bull; Bachelor's Degree</span>
               <h3 class="timeline-title">Bachelor of Computer Science (Software Development)</h3>
               <p class="timeline-institution">Universiti Teknikal Malaysia Melaka (UTeM)</p>
               <p class="timeline-desc">
@@ -344,7 +405,6 @@
               </p>
               <div class="tag-group">
                 <span class="tag">Database Systems</span>
-                <span class="tag">Human-Computer Interaction</span>
                 <span class="tag">Web Application Dev</span>
                 <span class="tag">Software Engineering</span>
               </div>
@@ -354,8 +414,26 @@
           <div class="timeline-item">
             <div class="timeline-dot"></div>
             <div class="timeline-content">
-              <span class="timeline-year">2019 – 2022 &bull; Pure Science &amp; STEM</span>
-              <h3 class="timeline-title">Pure Science Track (SPM / Pre-University Foundation)</h3>
+              <span class="timeline-year">2023 - 2024 &bull; Matriculation &amp; Engineering</span>
+              <h3 class="timeline-title">Pre-University Foundation</h3>
+              <p class="timeline-institution">Kolej Kejuruteraan Matrikulasi Kedah (KMKK)</p>
+              <p class="timeline-desc">
+              Continuing my academic journey with a focus on engineering fundamentals and preparatory courses for university-level studies.
+              </p>
+              <div class="tag-group">
+                <span class="tag">Basic Engineering</span>
+                <span class="tag">Physics</span>
+                <span class="tag">Chemistry</span>
+                <span class="tag">Mathematics</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-year">2022 – 2023 &bull; Pure Science &amp; STEM</span>
+              <h3 class="timeline-title">Pure Science Track (SPM)</h3>
               <p class="timeline-institution">Maktab Rendah Sains Mara (MRSM) Kuala Krai</p>
               <p class="timeline-desc">
                 Pursued an intensive pure-science curriculum in Additional Mathematics, Physics, Chemistry, and Biology—sharpening quantitative reasoning, structured problem decomposition, and collaborative study habits.
@@ -372,7 +450,7 @@
           <div class="timeline-item">
             <div class="timeline-dot"></div>
             <div class="timeline-content">
-              <span class="timeline-year">2016 – 2018 &bull; Secondary School</span>
+              <span class="timeline-year">2019 – 2021 &bull; Secondary School</span>
               <h3 class="timeline-title">Lower Secondary Education</h3>
               <p class="timeline-institution">Sekolah Menengah Kebangsaan Pengkalan Chepa 2</p>
               <p class="timeline-desc">
@@ -395,7 +473,7 @@
         <div class="section-badge">WORK PRODUCED</div>
         <h2 class="section-title">Selected Academic &amp; Freelance Projects</h2>
         <p class="section-subtitle">
-          A curated compilation of systems and web interfaces produced during my studies at UTeM and freelance client work. Click any project to inspect interactive demos &amp; HCI design rationale.
+          A curated compilation of systems and web interfaces produced during my studies at UTeM and freelance client work. Click any project to view its case study &amp; architecture design rationale.
         </p>
 
         <!-- Interactive Category Filter Tabs -->
@@ -414,7 +492,7 @@
             </div>
             <div class="project-body">
               <div class="project-meta">
-                <span>SPM / SULAM Prototype</span>
+                <span>Software Project Prototype</span>
                 <span>2026</span>
               </div>
               <h3>CampusRide Match</h3>
@@ -428,7 +506,7 @@
               </div>
               <div class="project-actions">
                 <button type="button" class="project-inspect-btn" data-project="campusride">
-                  <span>Inspect Case Study &amp; SQL</span>
+                  <span>View Case Study</span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <polyline points="9 18 15 12 9 6"></polyline>
                   </svg>
@@ -462,7 +540,7 @@
               </div>
               <div class="project-actions">
                 <button type="button" class="project-inspect-btn" data-project="azcoffee">
-                  <span>Inspect Case Study &amp; Menu UI</span>
+                  <span>View Case Study </span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <polyline points="9 18 15 12 9 6"></polyline>
                   </svg>
@@ -473,22 +551,6 @@
               </div>
             </div>
           </article>
-        </div>
-
-        <!-- HCI Principles Summary Banner (Explicit HCI Demonstration) -->
-        <div class="hci-principles-bar">
-          <div class="hci-pillar">
-            <span class="hci-pillar-tag">Information Organisation</span>
-            <p>7-section hierarchy, chunked cards, and progressive disclosure via category filters &amp; case-study modals.</p>
-          </div>
-          <div class="hci-pillar">
-            <span class="hci-pillar-tag">User-Interface Design</span>
-            <p>WCAG AA+ contrast (#051f20 on #8eb69b), clear focus rings, skip link, and fluid typography across viewports.</p>
-          </div>
-          <div class="hci-pillar">
-            <span class="hci-pillar-tag">Design Principles</span>
-            <p>Visibility of system status (scroll progress + active dots), consistency, affordance, and reduced-motion support.</p>
-          </div>
         </div>
       </div>
     </section>
@@ -556,7 +618,7 @@
             </ul>
           </div>
 
-          <!-- Skill Category 4: HCI & UI/UX -->
+          <!-- Skill Category 4: UI/UX -->
           <div class="skill-card">
             <div class="skill-icon-box">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -565,7 +627,7 @@
                 <path d="M2 12h20"></path>
               </svg>
             </div>
-            <h3>HCI &amp; UI/UX Design</h3>
+            <h3>UI/UX Design</h3>
             <p>Harmonizing usability heuristics and visual craft.</p>
             <ul class="skill-checklist">
               <li>Wireframing &amp; High-Fidelity Prototyping</li>
@@ -672,7 +734,7 @@
                 </div>
                 <div>
                   <span class="info-label">Location</span>
-                  <span class="info-val">Durian Tunggal, Melaka (UTeM) &amp;</span>
+                  <span class="info-val">Durian Tunggal, Melaka (UTeM)</span>
                 </div>
               </div>
 
@@ -690,16 +752,8 @@
               </div>
             </div>
 
-            <div class="contact-actions-block">
+                       <div class="contact-actions-block">
               <div class="contact-actions-row">
-                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=rahimanroslan42@gmail.com&su=Portfolio%20Inquiry%20%E2%80%94%20Rahiman%20Roslan&body=Hi%20Rahiman%2C%0A%0AI%20came%20across%20your%20digital%20portfolio%20and%20would%20like%20to%20connect%20regarding..." target="_blank" rel="noopener noreferrer" class="contact-action-btn contact-btn-gmail">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                    <polyline points="22,6 12,13 2,6"></polyline>
-                  </svg>
-                  <span>Message via Gmail</span>
-                </a>
-
                 <a href="https://wa.me/601172481466?text=Hi%20Rahiman%2C%20I%20viewed%20your%20portfolio%20and%20would%20like%20to%20introduce%20myself%20before%20we%20chat.%0A%0AName%3A%20%0ACompany%20%2F%20Purpose%3A%20" target="_blank" rel="noopener noreferrer" class="contact-action-btn contact-btn-whatsapp">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
@@ -707,17 +761,33 @@
                   <span>Chat on WhatsApp</span>
                 </a>
               </div>
-              <p class="contact-actions-note">WhatsApp opens with a pre-filled introduction message so you can introduce yourself before chatting.</p>
+              <p class="contact-actions-note">WhatsApp opens with a pre-filled introduction message.</p>
             </div>
 
-            <div class="social-links-row">
-              <a href="https://github.com/rahimanroslan42-glitch" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="GitHub Profile">
-                <span>GitHub</span>
-              </a>
-              <a href="https://www.linkedin.com/in/rahiman-roslan-628aa2339/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="LinkedIn Profile">
-                <span>LinkedIn</span>
-              </a>
-            </div>
+            <form class="contact-form" action="https://formspree.io/f/xoewabgo" method="POST">
+              <h3>Send Me a Message</h3>
+              <div class="form-row">
+                <input type="text" name="name" placeholder="Your Name" aria-label="Your name" required>
+                <input type="email" name="email" placeholder="Email Address" aria-label="Email address" required>
+              </div>
+              <textarea name="message" rows="6" placeholder="Your Message" aria-label="Your message" required></textarea>
+              <input type="hidden" name="_subject" value="New message from my portfolio">
+              <button type="submit" class="contact-action-btn contact-btn-gmail">Send Message</button>
+            </form>
+
+          <div class="social-links-row">
+            <span class="social-label">Check out my social profiles:</span>
+            
+            <a href="https://github.com/rahimanroslan42-glitch" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub" title="GitHub">
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+            </a>
+             <a href="https://www.linkedin.com/in/rahiman-roslan-628aa2339/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn" title="LinkedIn">
+              <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+            </a>
+
+            <a href="https://www.instagram.com/i.mvvnn?evlk=dnNyMDFpOTA4bWtn" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram" title="Instagram">
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+            </a>
           </div>
         </div>
       </div>
@@ -742,8 +812,7 @@
 
       <div class="modal-tabs" role="tablist" aria-label="Project inspection views">
         <button type="button" class="modal-tab active" role="tab" aria-selected="true" data-modal-tab="overview">Overview &amp; Mockup</button>
-        <button type="button" class="modal-tab" role="tab" aria-selected="false" data-modal-tab="interactive">Interactive Demo</button>
-        <button type="button" class="modal-tab" role="tab" aria-selected="false" data-modal-tab="hci">HCI &amp; Architecture</button>
+        <button type="button" class="modal-tab" role="tab" aria-selected="false" data-modal-tab="hci">Features &amp; Architecture</button>
       </div>
 
       <div class="modal-body">
@@ -766,12 +835,7 @@
           </div>
         </div>
 
-        <!-- Tab 2: Interactive Multimedia Demo -->
-        <div class="modal-tab-panel" data-tab-panel="interactive" hidden>
-          <div id="modal-interactive-mount"></div>
-        </div>
-
-        <!-- Tab 3: HCI & Technical Rationale -->
+        <!-- Tab 2: Technical Rationale -->
         <div class="modal-tab-panel" data-tab-panel="hci" hidden>
           <div class="modal-hci-grid" id="modal-hci-grid"></div>
         </div>
