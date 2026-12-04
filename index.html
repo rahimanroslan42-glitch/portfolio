@@ -15,7 +15,7 @@
 </head>
 
 <body>
-  <!-- Accessibility Skip Link (HCI Keyboard Navigation) -->
+  <!-- Accessibility Skip Link  -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="header-container">
@@ -37,21 +37,17 @@
         </svg>
       </a>
 
-      <!-- Mobile Hamburger Toggle -->
-      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <!-- Mobile Dropdown Menu -->
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle more navigation links" aria-expanded="false" aria-controls="mobile-drawer">
         <span class="hamburger-bar"></span>
         <span class="hamburger-bar"></span>
         <span class="hamburger-bar"></span>
       </button>
     </nav>
 
-    <!-- Mobile Drawer -->
-    <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
+    <!-- Mobile Dropdown Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-label="More Navigation">
       <ul class="mobile-links">
-        <li><a href="#home" class="mobile-link">HOME</a></li>
-        <li><a href="#about" class="mobile-link">ABOUT</a></li>
-        <li><a href="#academics" class="mobile-link">ACADEMICS</a></li>
-        <li><a href="#projects" class="mobile-link">PROJECTS</a></li>
         <li><a href="#skills" class="mobile-link">SKILLS</a></li>
         <li><a href="#qualities" class="mobile-link">QUALITIES</a></li>
         <li>
@@ -66,7 +62,7 @@
       </ul>
     </div>
 
-    <!-- Subtle top scroll progress bar (Visibility of System Status) -->
+    <!-- Subtle top scroll progress bar -->
     <div class="scroll-progress" aria-hidden="true">
       <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
     </div>
@@ -113,7 +109,7 @@
       <div class="hero-container">
         <div class="hero-top-grid">
           <div class="hero-headline-wrap">
-            <div class="hero-kicker">UTeM Computer Science &bull; Digital Portfolio</div>
+            <div class="hero-kicker">UTeM Computer Science Software Developer &bull; Digital Portfolio</div>
             <h1 class="hero-title">
               <span class="name-line"><span class="name-text">RAHIMAN</span></span>
               <span class="name-line"><span class="name-text">ROSLAN</span></span>
@@ -129,7 +125,7 @@
                 <span class="project-origin-badge">Profile</span>
               </div>
               <div class="hero-portrait-meta">
-                <span class="portrait-meta-role">UTeM &bull; Software Dev</span>
+                <span class="portrait-meta-role">Software Dev</span>
               </div>
             </div>
           </div>
@@ -166,18 +162,83 @@
     <!-- PAGE 2: ABOUT & PERSONAL PROFILE -->
     <section class="content-section" id="about">
       <div class="section-container">
-        <div class="section-badge">ABOUT ME</div>
-        <h2 class="section-title">Full-Stack &amp; Database-Driven Builder</h2>
+        <div class="section-badge">A LITTLE ABOUT ME</div>
+        <h3 class="section-title">Full-Stack &amp; Database-Driven Builder</h3>
         <p class="section-subtitle">Bridging structured data systems with thoughtful, accessible human-computer interaction.</p>
 
         <div class="about-grid about-grid-split">
+          <!-- Left: Interactive Shuffling Polaroid Photo Stack -->
+          <div class="about-photo-col">
+            <div class="about-photo-stage" id="about-photo-stage">
+              <div class="polaroid-back-layer" aria-hidden="true">
+                <span class="film-sleeve-label">UTeM &bull; FTMK ARCHIVE</span>
+              </div>
+
+              <div class="polaroid-deck" id="polaroid-deck" role="button" tabindex="0" aria-label="Click to shuffle through photos of Rahiman">
+                <figure class="polaroid-frame" data-stack="0">
+                  <div class="polaroid-image-box">
+                    <img src="assets/about-ftmk.jpeg" alt="Rahiman Roslan at FTMK UTeM" class="polaroid-img">
+                  </div>
+                  <figcaption class="polaroid-caption">
+                    <span>FTMK &bull; UTeM</span>
+                    <span class="polaroid-caption-sub">Melaka</span>
+                  </figcaption>
+                </figure>
+
+                <figure class="polaroid-frame" data-stack="1">
+                  <div class="polaroid-image-box">
+                    <img src="assets/about-raya.jpg" alt="Rahiman Roslan outdoors in traditional attire" class="polaroid-img polaroid-img-top">
+                  </div>
+                  <figcaption class="polaroid-caption">
+                    <span>Festive Portrait</span>
+                    <span class="polaroid-caption-sub">Raya</span>
+                  </figcaption>
+                </figure>
+
+                <figure class="polaroid-frame" data-stack="2">
+                  <div class="polaroid-image-box">
+                    <img src="assets/about-casual.jpeg" alt="Rahiman Roslan casual taking a walk" class="polaroid-img">
+                  </div>
+                  <figcaption class="polaroid-caption">
+                    <span>Free Time</span>
+                    <span class="polaroid-caption-sub">Weekend</span>
+                  </figcaption>
+                </figure>
+
+                <figure class="polaroid-frame" data-stack="3">
+                  <div class="polaroid-image-box">
+                    <img src="assets/about-candid.jpeg" alt="Rahiman Roslan taking a study break" class="polaroid-img">
+                  </div>
+                  <figcaption class="polaroid-caption">
+                    <span>Sem Break / Study Break</span>
+                    <span class="polaroid-caption-sub">Everyday</span>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <div class="polaroid-shuffle-bar">
+                <span class="polaroid-counter" id="polaroid-counter">1 / 4</span>
+                <span class="polaroid-hint">Click photo to shuffle</span>
+                <div class="polaroid-dots" id="polaroid-dots" aria-hidden="true">
+                  <span class="polaroid-dot active"></span>
+                  <span class="polaroid-dot"></span>
+                  <span class="polaroid-dot"></span>
+                  <span class="polaroid-dot"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Expanded Who I Am -->
           <div class="about-card highlight-card">
             <h3>Who I Am</h3>
             <p>
-              I am a Computer Science student at <strong>Universiti Teknikal Malaysia Melaka (UTeM)</strong> with a strong passion for software engineering, database systems, and clean web interfaces. I enjoy exploring how well-structured data models and clear UI architecture work together to solve real-world problems.
+              I am <strong>Rahiman Roslan</strong>, a Bachelor of Computer Science (Software Development) student at the <strong>Faculty of Information &amp; Communication Technology (FTMK), Universiti Teknikal Malaysia Melaka (UTeM)</strong>. 
+              Originally from Selangor and have been enrolled in Kolej Matrikulasi Kejuruteraan Kedah and also an alumnus of MRSM Kuala Krai at Kelantan. 
             </p>
             <p>
-              Disciplined in time management and planning, I work productively both independently and within agile student or client teams. My long-term goal is to grow into a versatile <strong>Full-Stack &amp; Database Engineer</strong> who builds fast, reliable, and human-friendly applications.
+              I am disciplined in managing my time and work, staying consistent across solo builds and team collaborations. I have always been curious about how technology can simplify everyday life and also have the urged to explore and managed them myself one day. With a particular interest 
+              in <strong>databases and full-stack web engineering</strong>, I love pairing normalized data architectures with thoughtful, human-centered interfaces.
             </p>
 
             <div class="about-stats">
@@ -186,8 +247,8 @@
                 <span class="stat-label">GitHub Projects</span>
               </div>
               <div class="stat-item">
-                <span class="stat-number">UTeM</span>
-                <span class="stat-label">Current Institution</span>
+                <span class="stat-number">FTMK</span>
+                <span class="stat-label">UTeM Faculty</span>
               </div>
               <div class="stat-item">
                 <span class="stat-number">SQL + UI</span>
@@ -195,55 +256,70 @@
               </div>
             </div>
           </div>
+        </div>
 
-          <div class="about-card profile-snapshot-card">
-            <div class="profile-header">
-              <div>
-                <h3 class="profile-name">Rahiman Roslan</h3>
-                <p class="profile-role">Bachelor in Computer Science Student &bull; UTeM</p>
+        <!-- Part 2 of About Me: Hobbies & Favourite Spotify Playlist -->
+        <div class="about-extras-grid">
+          <div class="about-card about-hobby-card">
+            <div class="about-subhead">
+              <span class="about-sub-badge">OFF THE CLOCK</span>
+              <h3>My Hobbies &amp; Interests</h3>
+            </div>
+            <p>Outside coursework and coding, these are the activities that keep me creative, energized, and balanced:</p>
+            <div class="hobby-list">
+              <div class="hobby-pill-card">
+                <span class="hobby-dot" aria-hidden="true"></span>
+                <div>
+                  <strong>Photography &amp; Visuals</strong>
+                  <p>Capturing campus moments and framing clean compositions.</p>
+                </div>
+              </div>
+              <div class="hobby-pill-card">
+                <span class="hobby-dot" aria-hidden="true"></span>
+                <div>
+                  <strong>Web &amp; UI Tinkering</strong>
+                  <p>Experimenting with layouts, animations, and modern CSS.</p>
+                </div>
+              </div>
+              <div class="hobby-pill-card">
+                <span class="hobby-dot" aria-hidden="true"></span>
+                <div>
+                  <strong>Music &amp; Playlists</strong>
+                  <p>Discovering chill tracks for late-night coding sessions.</p>
+                </div>
+              </div>
+              <div class="hobby-pill-card">
+                <span class="hobby-dot" aria-hidden="true"></span>
+                <div>
+                  <strong>Café &amp; Exploring</strong>
+                  <p>Finding cozy spots to recharge, brainstorm, and learn.</p>
+                </div>
               </div>
             </div>
+          </div>
 
-            <ul class="feature-list">
-              <li>
-                <div class="feature-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
-                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+          <div class="about-card about-spotify-card">
+            <div class="about-subhead">
+              <span class="about-sub-badge spotify-badge">
+                <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+                SPOTIFY PLAYLIST
+              </span>
+              <h3>My Coding &amp; Chill Soundtrack</h3>
+            </div>
+            <p>Music keeps my workflow steady during database modeling and front-end builds. Ready for your Spotify playlist embed:</p>
+            <div class="spotify-embed-box" id="spotify-playlist-slot">
+              <div class="spotify-placeholder">
+                <div class="spotify-icon-circle" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm4.59 14.42a.62.62 0 0 1-.85.21c-2.34-1.43-5.29-1.75-8.76-.96a.62.62 0 0 1-.28-1.22c3.8-.87 7.06-.5 9.68 1.11a.62.62 0 0 1 .21.86zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.68-1.65-6.77-2.13-9.94-1.16a.78.78 0 1 1-.46-1.49c3.62-1.1 8.12-.57 11.2 1.33a.78.78 0 0 1 .27 1.06zm.11-2.83c-3.21-1.91-8.52-2.08-11.58-1.15a.94.94 0 1 1-.55-1.79c3.52-1.07 9.38-.86 13.09 1.34a.94.94 0 0 1-.96 1.6z"/>
                   </svg>
                 </div>
                 <div>
-                  <strong>Database &amp; Back-End Focus</strong>
-                  <p>Relational schema design (3NF), SQL optimization, and clean CRUD APIs.</p>
+                  <strong>Drop Your Spotify Playlist Link</strong>
+                  <p>Share your Spotify playlist URL and I'll embed the live interactive player right here.</p>
                 </div>
-              </li>
-              <li>
-                <div class="feature-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-                    <line x1="3" y1="9" x2="21" y2="9"></line>
-                    <line x1="9" y1="21" x2="9" y2="9"></line>
-                  </svg>
-                </div>
-                <div>
-                  <strong>HCI &amp; Front-End Craft</strong>
-                  <p>Applying Gestalt hierarchy, WCAG contrast, and responsive layouts.</p>
-                </div>
-              </li>
-              <li>
-                <div class="feature-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
-                  </svg>
-                </div>
-                <div>
-                  <strong>Internship &amp; Job Ready</strong>
-                  <p>Open for software development, database, and front-end internship roles.</p>
-                </div>
-              </li>
-            </ul>
+              </div>
+            </div>
           </div>
         </div>
       </div>

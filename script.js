@@ -55,7 +55,9 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   // 4. Accurate Section Paging & Active Nav / Dot Sync (7 Pages)
-  const navLinks = document.querySelectorAll('.nav-links .nav-link, .nav-contact-btn');
+  const navLinks = document.querySelectorAll(
+    '.nav-links .nav-link, .nav-contact-btn, .mobile-link, .mobile-contact-btn'
+  );
   const pageDots = document.querySelectorAll('.page-dots .page-dot');
   const sections = Array.from(document.querySelectorAll('main > section[id]'));
   let lockedSectionId = null;
@@ -155,7 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   const singleReveals = document.querySelectorAll(
-    '.section-badge, .section-title, .section-subtitle, .about-card, .project-filters, .hci-principles-bar, .contact-info-panel, .contact-form'
+    '.section-badge, .section-title, .section-subtitle, .about-photo-stage, .about-card, .project-filters, .hci-principles-bar, .contact-info-panel'
   );
   singleReveals.forEach(el => {
     if (!el.classList.contains('reveal-item')) {
@@ -253,6 +255,78 @@ document.addEventListener('DOMContentLoaded', () => {
         portraitCard.style.setProperty('--spot-y', '50%');
       });
     }
+
+    // Interactive 3D tilt on About Polaroid photo stack
+    const aboutStage = document.getElementById('about-photo-stage');
+    const polaroidDeck = document.getElementById('polaroid-deck');
+    if (aboutStage && polaroidDeck) {
+      aboutStage.addEventListener('pointermove', (e) => {
+        const activePolaroid = polaroidDeck.querySelector('.polaroid-frame[data-stack="0"]');
+        if (!activePolaroid) return;
+        const rect = polaroidDeck.getBoundingClientRect();
+        const relX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const relY = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+        const tiltY = (relX - 0.5) * 12;
+        const tiltX = (0.5 - relY) * 10;
+
+        activePolaroid.style.setProperty('--about-tilt-x', `${tiltX.toFixed(2)}deg`);
+        activePolaroid.style.setProperty('--about-tilt-y', `${tiltY.toFixed(2)}deg`);
+      });
+
+      aboutStage.addEventListener('pointerleave', () => {
+        polaroidDeck.querySelectorAll('.polaroid-frame').forEach(card => {
+          card.style.setProperty('--about-tilt-x', '0deg');
+          card.style.setProperty('--about-tilt-y', '0deg');
+        });
+      });
+    }
+  }
+
+  // 6b. Polaroid Photo Deck Click-to-Shuffle Interaction
+  const shuffleDeck = document.getElementById('polaroid-deck');
+  const shuffleCounter = document.getElementById('polaroid-counter');
+  const shuffleDots = document.querySelectorAll('#polaroid-dots .polaroid-dot');
+  if (shuffleDeck) {
+    const cards = Array.from(shuffleDeck.querySelectorAll('.polaroid-frame'));
+    const total = cards.length;
+    let activeIndex = 0;
+    let isAnimatingShuffle = false;
+
+    const advanceShuffle = () => {
+      if (isAnimatingShuffle || total < 2) return;
+      const topCard = cards[activeIndex];
+      isAnimatingShuffle = true;
+      topCard.classList.add('is-shuffling');
+
+      setTimeout(() => {
+        topCard.classList.remove('is-shuffling');
+        topCard.style.setProperty('--about-tilt-x', '0deg');
+        topCard.style.setProperty('--about-tilt-y', '0deg');
+        activeIndex = (activeIndex + 1) % total;
+
+        cards.forEach((card, idx) => {
+          const stackPos = (idx - activeIndex + total) % total;
+          card.dataset.stack = String(stackPos);
+        });
+
+        if (shuffleCounter) {
+          shuffleCounter.textContent = `${activeIndex + 1} / ${total}`;
+        }
+        shuffleDots.forEach((dot, idx) => {
+          dot.classList.toggle('active', idx === activeIndex);
+        });
+
+        isAnimatingShuffle = false;
+      }, 240);
+    };
+
+    shuffleDeck.addEventListener('click', advanceShuffle);
+    shuffleDeck.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        advanceShuffle();
+      }
+    });
   }
 
   // 7. Project Category Filter Tabs
