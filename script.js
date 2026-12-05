@@ -157,7 +157,7 @@
     });
 
     const singleReveals = document.querySelectorAll(
-      '.section-badge, .section-title, .section-subtitle, .about-photo-stage, .about-card, .project-filters, .hci-principles-bar, .contact-info-panel'
+      '.section-badge, .section-title, .section-subtitle, .about-photo-stage, .about-card, .project-filters, .contact-info-panel'
     );
     singleReveals.forEach(el => {
       if (!el.classList.contains('reveal-item')) {
@@ -396,7 +396,7 @@
           { value: '7 Tests', label: 'Given-When-Then Suite' },
           { value: '5 Indexes', label: 'PostgreSQL Optimization' }
         ],
-        hci: [
+        architecture: [
           {
             heading: 'Information Organisation',
             text: 'Structured into 4 clear tabs (Notice Board, Post Ride/Request, Status & Seat Tracker, Project Hub & Reports) with faculty-zone and residential-area filters.'
@@ -422,13 +422,13 @@
         img: 'assets/project-azcoffee.jpg',
         repoUrl: 'https://github.com/rahimanroslan42-glitch/AzCoffeeWebsite',
         summary:
-          'Freelance website developed for AZ Coffee in Setia Alam, Shah Alam. Designed with a warm specialty-coffee editorial palette, multi-page navigation (Home, About Us, Menu, Log In), interactive category filtering (Breakfast, Lunch, Pizza, Side, Beverages), and Crowd Favourites highlight cards.',
+          'Freelance website developed for AZ Coffee in Setia Alam, Shah Alam. Designed with a warm specialty-coffee editorial palette, multi-page navigation (Home, About Us, Menu), interactive category filtering (Breakfast, Lunch, Pizza, Side, Beverages), and Crowd Favourites highlight cards.',
         metrics: [
           { value: '4 Pages', label: 'Home, About, Menu, Login' },
           { value: '5 Categories', label: 'Interactive Menu Filter' },
           { value: 'Responsive', label: 'Mobile Drawer & Grid' }
         ],
-        hci: [
+        architecture: [
           {
             heading: 'Information Organisation',
             text: 'Organized café offerings into 5 clear menu categories (Breakfast, Lunch, Pizza, Side, Beverages) accessible from both the navbar dropdown and filter bar.'
@@ -489,9 +489,9 @@
         .map(m => `<div class="modal-metric-box"><strong>${m.value}</strong><span>${m.label}</span></div>`)
         .join('');
 
-      const hciMount = document.getElementById('modal-hci-grid');
-      hciMount.innerHTML = data.hci
-        .map(item => `<div class="modal-hci-card"><h4>${item.heading}</h4><p>${item.text}</p></div>`)
+      const archMount = document.getElementById('modal-arch-grid');
+      archMount.innerHTML = data.architecture
+        .map(item => `<div class="modal-arch-card"><h4>${item.heading}</h4><p>${item.text}</p></div>`)
         .join('');
 
       const repoWrap = document.getElementById('modal-repo-wrap');

@@ -82,7 +82,7 @@ ul {
   list-style: none;
 }
 
-/* Accessibility Skip Link & Clear Keyboard Focus States (HCI) */
+/* Accessibility Skip Link & Clear Keyboard Focus States (UX) */
 .skip-link {
   position: fixed;
   top: -100px;
@@ -1859,7 +1859,7 @@ textarea:focus-visible {
 }
 
 /* ==========================================================================
-   PROJECTS SECTION (Work Produced + Filter + Multimedia Thumbnails + HCI Bar)
+   PROJECTS SECTION (Work Produced + Filter + Multimedia Thumbnails)
    ========================================================================== */
 .project-filters {
   display: flex;
@@ -2069,34 +2069,6 @@ textarea:focus-visible {
   background: var(--color-sage);
   color: var(--color-bg-dark);
   transform: translateY(-1px);
-}
-
-.hci-principles-bar {
-  margin-top: 32px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  background: rgba(5, 31, 32, 0.72);
-  border: 1px solid rgba(142, 182, 155, 0.25);
-  border-radius: 18px;
-  padding: 24px;
-  backdrop-filter: blur(10px);
-}
-
-.hci-pillar-tag {
-  display: inline-block;
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-sage-light);
-  margin-bottom: 6px;
-}
-
-.hci-pillar p {
-  font-size: 0.88rem;
-  color: var(--color-text-muted);
-  line-height: 1.55;
 }
 
 /* ==========================================================================
@@ -2583,20 +2555,20 @@ textarea:focus-visible {
   color: var(--color-text-dim);
 }
 
-.modal-hci-grid {
+.modal-arch-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
 }
 
-.modal-hci-card {
+.modal-arch-card {
   background: rgba(5, 31, 32, 0.75);
   border: 1px solid rgba(142, 182, 155, 0.22);
   border-radius: 14px;
   padding: 18px;
 }
 
-.modal-hci-card h4 {
+.modal-arch-card h4 {
   font-size: 0.88rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -2604,7 +2576,7 @@ textarea:focus-visible {
   margin-bottom: 8px;
 }
 
-.modal-hci-card p {
+.modal-arch-card p {
   font-size: 0.9rem;
   color: var(--color-text-muted);
   line-height: 1.6;
@@ -2830,8 +2802,7 @@ textarea:focus-visible {
   .about-grid,
   .about-grid-split,
   .projects-grid,
-  .hci-principles-bar,
-  .modal-hci-grid,
+  .modal-arch-grid,
   .modal-metrics-row {
     grid-template-columns: 1fr;
   }
