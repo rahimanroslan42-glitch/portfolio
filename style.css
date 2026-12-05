@@ -1,4 +1,3 @@
-
 :root {
   /* Core Color Palette sampled directly from design */
   --color-sage: #8eb69b;
@@ -1699,6 +1698,8 @@ textarea:focus-visible {
   font-size: 1rem;
   line-height: 1.7;
   margin-bottom: 18px;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .about-stats {
@@ -2012,6 +2013,8 @@ textarea:focus-visible {
   color: var(--color-text-muted);
   line-height: 1.65;
   margin-bottom: 18px;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .project-body .tag-group {
@@ -2179,6 +2182,8 @@ textarea:focus-visible {
   font-size: 0.88rem;
   color: var(--color-text-dim);
   margin-bottom: 18px;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .skill-checklist {
@@ -2256,6 +2261,8 @@ textarea:focus-visible {
   color: var(--color-text-muted);
   font-size: 0.94rem;
   line-height: 1.65;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 /* ==========================================================================
@@ -2394,8 +2401,40 @@ textarea:focus-visible {
 .social-links-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  align-items: center;
+  gap: 12px;
   margin-top: 18px;
+}
+
+.social-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-dim);
+  margin-right: 4px;
+}
+
+.social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 9999px;
+  font-size: 1.05rem;
+  color: var(--color-sage-light);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(142, 182, 155, 0.28);
+  transition: color 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, transform 0.25s var(--ease-smooth), box-shadow 0.25s ease;
+}
+
+.social-icon:hover {
+  color: var(--color-bg-dark);
+  background: var(--color-sage);
+  border-color: var(--color-sage);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.32);
 }
 
 .social-pill {
@@ -2595,6 +2634,8 @@ textarea:focus-visible {
   font-size: 0.9rem;
   color: var(--color-text-muted);
   line-height: 1.6;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 /* Interactive Demo Widgets inside Project Modal */
