@@ -285,7 +285,6 @@
     // 6b. Polaroid Photo Deck Click-to-Shuffle Interaction
     const shuffleDeck = document.getElementById('polaroid-deck');
     const shuffleCounter = document.getElementById('polaroid-counter');
-    const shuffleDots = document.querySelectorAll('#polaroid-dots .polaroid-dot');
     if (shuffleDeck) {
       const cards = Array.from(shuffleDeck.querySelectorAll('.polaroid-frame'));
       const total = cards.length;
@@ -312,9 +311,6 @@
           if (shuffleCounter) {
             shuffleCounter.textContent = `${activeIndex + 1} / ${total}`;
           }
-          shuffleDots.forEach((dot, idx) => {
-            dot.classList.toggle('active', idx === activeIndex);
-          });
 
           isAnimatingShuffle = false;
         }, 240);

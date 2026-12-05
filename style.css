@@ -1020,6 +1020,7 @@ textarea:focus-visible {
 /* Left Column: Layered Polaroid Photo + Film Sleeve Back Layer */
 .about-photo-col {
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   padding: 18px 8px;
@@ -1036,7 +1037,7 @@ textarea:focus-visible {
 /* Dark film-sleeve back layer inspired by the Polaroid sleeve reference */
 .polaroid-back-layer {
   position: absolute;
-  inset: -10px -8px -6px -12px;
+  inset: -8px -8px -6px -10px;
   border-radius: 10px;
   background: linear-gradient(145deg, #1b2122 0%, #0d1213 60%, #161b1c 100%);
   border: 1px solid rgba(180, 210, 190, 0.22);
@@ -1200,15 +1201,15 @@ textarea:focus-visible {
 .polaroid-shuffle-bar {
   position: relative;
   z-index: 5;
-  margin-top: 22px;
+  margin: 22px auto 0;
+  width: fit-content;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: center;
   background: rgba(5, 31, 32, 0.72);
   border: 1px solid rgba(142, 182, 155, 0.28);
   border-radius: 9999px;
-  padding: 7px 14px;
+  padding: 7px 18px;
   backdrop-filter: blur(8px);
 }
 
@@ -1217,33 +1218,6 @@ textarea:focus-visible {
   font-size: 0.78rem;
   font-weight: 700;
   color: var(--color-sage-light);
-}
-
-.polaroid-hint {
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
-
-.polaroid-dots {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.polaroid-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 9999px;
-  background: rgba(248, 250, 252, 0.28);
-  transition: width 0.28s var(--ease-smooth), background-color 0.25s ease;
-}
-
-.polaroid-dot.active {
-  width: 18px;
-  background: var(--color-sage);
 }
 
 /* Part 2 of About Me: Hobbies (3x 9:16 Polaroid Stacks) & Spotify Playlist */
