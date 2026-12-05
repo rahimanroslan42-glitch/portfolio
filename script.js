@@ -419,7 +419,7 @@
       azcoffee: {
         badge: 'Freelance Client Project • HTML5 / CSS3 / JavaScript',
         title: 'AZ Coffee Website — Setia Alam Café Portal',
-        img: 'assets/project-azcoffee.jpg',
+        img: 'assets/project-azcoffee.png',
         repoUrl: 'https://github.com/rahimanroslan42-glitch/AzCoffeeWebsite',
         summary:
           'Freelance website developed for AZ Coffee in Setia Alam, Shah Alam. Designed with a warm specialty-coffee editorial palette, multi-page navigation (Home, About Us, Menu), interactive category filtering (Breakfast, Lunch, Pizza, Side, Beverages), and Crowd Favourites highlight cards.',
