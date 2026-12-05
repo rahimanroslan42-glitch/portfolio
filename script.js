@@ -424,7 +424,7 @@
         summary:
           'Freelance website developed for AZ Coffee in Setia Alam, Shah Alam. Designed with a warm specialty-coffee editorial palette, multi-page navigation (Home, About Us, Menu), interactive category filtering (Breakfast, Lunch, Pizza, Side, Beverages), and Crowd Favourites highlight cards.',
         metrics: [
-          { value: '4 Pages', label: 'Home, About, Menu, Login' },
+          { value: '4 Pages', label: 'Home, About, Menu' },
           { value: '5 Categories', label: 'Interactive Menu Filter' },
           { value: 'Responsive', label: 'Mobile Drawer & Grid' }
         ],
